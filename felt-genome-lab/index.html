@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felt Genome Lab</title>
+<meta name="description" content="An unofficial fan-made 3D puppet creature creator. Build a felt creature from traits inspired by Jim Henson's puppet lineages, spin it in 3D, and read its playful genetic profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>Felt Genome Lab</h1>
+  <p>Build a puppet creature from a gene pool inspired by seventy years of Henson lineages, spin it in 3D, and read the genetic profile it was born with.</p>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="maker">
+  <div class="stage">
+   <div id="view" aria-label="3D view of your creature. Drag to rotate, pinch or scroll to zoom."><p class="loading" id="loading">Warming up the felt…</p></div>
+   <div class="nm" id="cname"></div>
+   <div class="row">
+    <button type="button" id="mut">Mutate</button>
+    <button type="button" id="undo" class="ghost">Undo</button>
+    <button type="button" id="talk" class="ghost" aria-pressed="true">Talking</button>
+    <button type="button" id="png" class="ghost">Save picture</button>
+    <button type="button" id="share" class="ghost">Copy share link</button>
+   </div>
+   <p class="msg" id="msg" aria-live="polite"></p>
+  </div>
+  <div class="ctl" id="ctl"></div>
+ </section>
+
+ <section class="pen" id="pen">
+  <div class="phead"><div><h2>Breeding pen</h2><span class="id">Save two creatures as parents, then breed. Every gene comes in two copies; each parent passes one at random, so hidden alleles can surface in the child.</span></div></div>
+  <div class="slots">
+   <div class="slot"><div class="thumb" id="imgA">Empty nest</div><strong id="nmA">Parent A</strong><button type="button" id="saveA" class="ghost">Save stage as parent A</button></div>
+   <div class="x" aria-hidden="true">×</div>
+   <div class="slot"><div class="thumb" id="imgB">Empty nest</div><strong id="nmB">Parent B</strong><button type="button" id="saveB" class="ghost">Save stage as parent B</button></div>
+  </div>
+  <div class="row"><button type="button" id="breed" disabled>Breed</button><button type="button" id="swap" class="ghost" disabled>Swap parents</button></div>
+  <div id="litter" aria-live="polite"></div>
+ </section>
+
+ <section class="profile" id="profile" aria-live="polite"></section>
+
+ <section class="about" id="about">
+  <h2>How this is built</h2>
+  <div class="cols">
+   <div>
+    <h3>Three.js renders the creature</h3>
+    <p>Every creature is assembled live from primitives (spheres, lathed bodies, tubes and cones) with <a href="https://threejs.org/">Three.js</a> 0.170. Three.js is a lean renderer you extend, which suits fully procedural characters better than a full game engine. Babylon.js would bring a fur material and physics out of the box, but neither is needed for a single creature on a turntable.</p>
+   </div>
+   <div>
+    <h3>Felt, fleece and shag</h3>
+    <p>Felt uses a physical material with sheen, the built-in route for cloth and velvet looks. Fleece, shag and feathers add shell texturing: 16 slightly inflated copies of each furry part, each clipped by a strand pattern, the classic real-time fur method also used in the <a href="https://piellardj.github.io/fur-threejs/readme">fur-threejs</a> project.</p>
+   </div>
+   <div>
+    <h3>The genetic profile</h3>
+    <p>The profile is generated in your browser from the creature's genome. Each trait carries lineage weights, which drive the ancestry mix, haplogroups and chromosome painting; a seeded random generator makes the same creature always get the same report. Nothing is sent anywhere.</p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap foot">
+ <p>An unofficial fan project for fun and learning. Not affiliated with or endorsed by The Muppets Studio, Disney, Sesame Workshop or The Jim Henson Company. All character names belong to their owners.</p>
+</footer>
+
+<script src="profile.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
