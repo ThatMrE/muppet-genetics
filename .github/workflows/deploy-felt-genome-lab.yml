@@ -1,0 +1,55 @@
+name: Deploy Felt Genome Lab
+
+# Publishes felt-genome-lab/ to Netlify (https://felt-genome-lab.netlify.app)
+# on every push to main that touches the site, or on demand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "felt-genome-lab/**"
+      - ".github/workflows/deploy-felt-genome-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://felt-genome-lab.netlify.app
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      # The project's API ID (not a secret). Found under Project configuration > General.
+      NETLIFY_SITE_ID: bcdc1100-6b97-4ea0-8257-2e61f415bed0
+    defaults:
+      run:
+        working-directory: felt-genome-lab
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for the Netlify token
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::Add a NETLIFY_AUTH_TOKEN repository secret (a Netlify personal access token) to deploy."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy to Netlify
+        # Run from felt-genome-lab/ so the CLI picks up its netlify.toml (publish dir and headers).
+        run: |
+          npx --yes netlify-cli@27 deploy \
+            --prod \
+            --no-build \
+            --dir . \
+            --site "$NETLIFY_SITE_ID" \
+            --message "GitHub Actions: ${GITHUB_SHA::7}"

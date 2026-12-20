@@ -31,7 +31,9 @@ python3 -m http.server --directory felt-genome-lab 8000
 
 ### Deploying
 
-Netlify publishes the `felt-genome-lab/` folder as is (`publish = "."`).
+GitHub Actions deploys the site (`.github/workflows/deploy-felt-genome-lab.yml`). Every push to `main` that changes `felt-genome-lab/` publishes the folder as is to Netlify production with the Netlify CLI, and you can also start a deploy by hand from the Actions tab. There's no build step.
+
+The workflow needs one repository secret, `NETLIFY_AUTH_TOKEN`: a Netlify personal access token (Netlify: User settings → Applications → Personal access tokens). The site ID is set in the workflow and isn't secret.
 
 ## Why Three.js
 
