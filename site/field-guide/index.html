@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muppet genetics</title>
-<meta name="claude:search" content="A playful field guide that treats Jim Henson's puppets as a population with genetics: a clickable family tree of every major Muppet lineage from 1955 to 2026, performer succession as inheritance, an XY sex-linked Kermit and Miss Piggy cross, a bloodline analysis of each Muppet, Labyrinth creature and Muppet Baby's canon ancestry with pop culture comparisons, documented couplings and a Punnett-square cross lab mixing Muppet, Sesame, Fraggle Rock and Dark Crystal creatures. Includes a forecast of where Muppet design is heading and a Spore-style Muppet creator with a breeding pen that mixes heads, eyes, noses, coverings and temperaments from real lineages. Bright felt-green poster style with pink and yellow accents. Also covers 2026 population status for The Muppets, Sesame Street and the Henson Company lines.">
+<title>Muppet genetics field guide · Muppet Genomics Lab</title>
+<meta name="description" content="An unofficial, playful field guide that treats Jim Henson's puppets as a hereditary population: family tree, bloodlines, crosses, an XY cross, forecasts and a creature creator.">
+<meta name="theme-color" content="#2f9e44">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -29,6 +30,8 @@ a{color:var(--pink)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--band);color:var(--bandink)}
 .hero p{font-size:18px}
+.hero .back{margin:0 0 12px;font-size:15px}
+.hero .back a{color:var(--bandink);font-weight:800;display:inline-block;padding-block:10px;margin-block:-10px}
 .hero .note{font-size:14px;opacity:.9;margin-top:6px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:22px}
 .fig{background:rgb(255 255 255/.12);border-radius:14px;padding:14px 16px}
@@ -36,6 +39,7 @@ a{color:var(--pink)}
 .fig span{font-size:14.5px}
 nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;background:var(--panel)}
+nav.scroll a.site{background:var(--pink);color:#fff}
 nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;outline:none}
 @media(max-width:900px){nav.scroll{position:static}}
 .tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
@@ -167,6 +171,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <header class="hero band">
  <div class="wrap">
+  <p class="back"><a href="../">← Muppet Genomics Lab: build one in 3D</a></p>
   <h1>Muppet genetics</h1>
   <p>One founder, one old spring coat, seventy years. Every Henson lineage descends from a 1955 puppet called Kermit, radiated into a dozen niches by 1991, then split into three isolated gene pools that now evolve on their own.</p>
   <div class="figs">
@@ -180,7 +185,7 @@ footer{font-size:14px;color:var(--soft)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#tree-sec">Family tree</a><a href="#heredity">How heredity works</a><a href="#founders">Founders</a><a href="#germline">Performer germline</a><a href="#families">Bloodlines</a><a href="#crosses">Couplings</a><a href="#xy">XY cross</a><a href="#lab">Cross lab</a><a href="#future">Future</a><a href="#creator">Creator</a><a href="#census">2026 census</a><a href="#evolution">Evolution</a><a href="#quiz">Test yourself</a><a href="#sources">Sources</a>
+ <a class="site" href="../">3D lab</a><a href="#tree-sec">Family tree</a><a href="#heredity">How heredity works</a><a href="#founders">Founders</a><a href="#germline">Performer germline</a><a href="#families">Bloodlines</a><a href="#crosses">Couplings</a><a href="#xy">XY cross</a><a href="#lab">Cross lab</a><a href="#future">Future</a><a href="#creator">Creator</a><a href="#census">2026 census</a><a href="#evolution">Evolution</a><a href="#quiz">Test yourself</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band" id="tree-sec">
@@ -309,7 +314,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" id="creator">
  <div class="wrap">
   <h2>Muppet creator</h2>
-  <p>Build a creature from the population's real gene pool. Every part you pick shows which lineage it came from, and the readout tells you which of the three pools would adopt it. Hit Mutate to roll a random genome, or start from a founder.</p>
+  <p>Build a creature from the population's real gene pool. Every part you pick shows which lineage it came from, and the readout tells you which of the three pools would adopt it. Hit Mutate to roll a random genome, or start from a founder. Want to see it in felt? <a href="../">Build one in 3D in the lab</a>, with a full genetic profile and breeding pen.</p>
   <div class="mk">
    <div class="stage">
     <svg id="pup" viewBox="0 0 300 330" role="img" aria-label="Your Muppet"></svg>
@@ -399,7 +404,7 @@ footer{font-size:14px;color:var(--soft)}
    <li><a href="https://www.toughpigs.com/?p=67316">ToughPigs: recasting of Sesame Street characters</a></li>
    <li><a href="https://www.toughpigs.com/?p=4644">ToughPigs: recasting of Muppet Show characters</a></li>
   </ul>
-  <footer><p>An affectionate fan explainer. Muppets and related characters belong to their respective owners.</p></footer>
+  <footer><p>An affectionate, unofficial fan explainer, part of <a href="../">Muppet Genomics Lab</a>. Not affiliated with or endorsed by The Muppets Studio, Disney, Sesame Workshop or The Jim Henson Company. Muppets and related characters belong to their respective owners.</p></footer>
  </div>
 </section>
 
