@@ -8,7 +8,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Scene ---------- */
 const view = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+// Phones and touch devices get a lighter render: lower pixel density, smaller shadows, fewer fur shells.
+const LITE = matchMedia('(pointer: coarse), (max-width: 860px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
@@ -28,7 +30,7 @@ controls.enablePan = false;
 scene.add(new THREE.HemisphereLight(0xfff4e0,0x1d4a2c,1.3));
 const key = new THREE.DirectionalLight(0xffffff,2.4);
 key.position.set(3,6,5); key.castShadow = true;
-key.shadow.mapSize.set(1024,1024);
+key.shadow.mapSize.set(LITE?512:1024, LITE?512:1024);
 Object.assign(key.shadow.camera,{left:-3,right:3,top:5,bottom:-1});
 scene.add(key);
 const rim = new THREE.DirectionalLight(0xffc9e4,1.1); rim.position.set(-4,3,-4); scene.add(rim);
@@ -68,6 +70,7 @@ void main(){
  #include <colorspace_fragment>
 }`;
 const FUR = {fleece:{n:10,len:.05,d:[260,130]},shag:{n:16,len:.16,d:[200,100]},feather:{n:10,len:.09,d:[60,40],stripe:1}};
+if(LITE) for(const k in FUR) FUR[k].n = Math.ceil(FUR[k].n*.55); // same fur length, fewer layers
 
 function baseMat(tex,color){
  const c = new THREE.Color(color);
@@ -103,7 +106,7 @@ function covered(geo,g,parent){
 function onHead(s,x,y,z){ const v=new THREE.Vector3(x,y,z).normalize(); return new THREE.Vector3(v.x*s[0],v.y*s[1],v.z*s[2]) }
 
 function build(g){
- if(creature){ scene.remove(creature); creature.traverse(o=>{ if(o.material && o.material!==dark && o.material!==white && o.material!==black) o.material.dispose?.() }) }
+ if(creature){ scene.remove(creature); creature.traverse(o=>{ o.geometry?.dispose(); if(o.material && o.material!==dark && o.material!==white && o.material!==black) o.material.dispose?.() }) }
  creature = new THREE.Group(); scene.add(creature);
  const segs = g.tex==='scale'?[14,10]:[56,40];
  const s = HEAD[g.head], hy = (g.body==='walk'?.45:.15)+1.42+s[1]*.88;
@@ -169,12 +172,18 @@ function build(g){
 
 /* ---------- Animation ---------- */
 let talking = true, clock = new THREE.Clock();
-renderer.setAnimationLoop(()=>{
+// Only animate while the 3D view is on screen and the tab is visible (saves battery on phones).
+let onScreen = true;
+const frame = ()=>{
  const t = clock.getElapsedTime();
  if(jaw){ const flap = talking&&!reduced ? .18+.82*Math.max(0,Math.sin(t*9))*(.6+.4*Math.sin(t*1.7)) : .2; jaw.rotation.x = flap*mouthMax }
  if(creature && !reduced) creature.rotation.y = Math.sin(t*.5)*.18;
  controls.update(); renderer.render(scene,camera);
-});
+};
+const setLoop = ()=>renderer.setAnimationLoop(onScreen && !document.hidden ? frame : null);
+new IntersectionObserver(([e])=>{ onScreen = e.isIntersecting; setLoop() }).observe(view);
+document.addEventListener('visibilitychange', setLoop);
+setLoop();
 
 /* ---------- UI ---------- */
 let st = Object.assign({},FOUND.Kermit), sal = null, lin = null, hist = [];
