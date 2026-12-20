@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muppet genetics</title>
+<meta name="claude:search" content="A playful field guide that treats Jim Henson's puppets as a population with genetics: a clickable family tree of every major Muppet lineage from 1955 to 2026, performer succession as inheritance, an XY sex-linked Kermit and Miss Piggy cross, a bloodline analysis of each Muppet, Labyrinth creature and Muppet Baby's canon ancestry with pop culture comparisons, documented couplings and a Punnett-square cross lab mixing Muppet, Sesame, Fraggle Rock and Dark Crystal creatures. Includes a forecast of where Muppet design is heading and a Spore-style Muppet creator with a breeding pen that mixes heads, eyes, noses, coverings and temperaments from real lineages. Bright felt-green poster style with pink and yellow accents. Also covers 2026 population status for The Muppets, Sesame Street and the Henson Company lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#13241a,#eaf3ec);--soft:light-dark(#4a5d50,#a9bcae);
+--panel:light-dark(#f1f7f2,#15231a);--line:light-dark(#d6e4d9,#264030);
+--green:#2f9e44;--band:light-dark(#2f9e44,#17552a);--bandink:#ffffff;
+--pink:light-dark(#d63a80,#ff6fae);--yellow:light-dark(#d99a00,#f6c437);--orange:light-dark(#e06a12,#ff9a4a);--grey:light-dark(#8a958d,#77867c);
+--disney:light-dark(#2f9e44,#57c46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--pink)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}
+.hero p{font-size:18px}
+.hero .note{font-size:14px;opacity:.9;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:22px}
+.fig{background:rgb(255 255 255/.12);border-radius:14px;padding:14px 16px}
+.fig b{display:block;font:600 clamp(30px,4vw,42px)/1 Fredoka,sans-serif}
+.fig span{font-size:14.5px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;background:var(--panel)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
+@media(max-width:860px){.tree{grid-template-columns:minmax(0,1fr)}}
+#svgbox{width:100%;overflow:hidden}
+#tree{display:block;width:100%}
+#tree text{font:600 13px Nunito,sans-serif;fill:var(--ink)}
+#tree .yr{fill:var(--soft);font-weight:600}
+#tree .ev{fill:var(--pink);font-weight:800}
+#tree .lane{cursor:pointer}
+#tree .lane:focus{outline:none}
+#tree .lane:focus .hit,#tree .lane.on .hit{fill:var(--panel)}
+.detail{background:var(--panel);border-radius:16px;padding:18px 20px}
+.detail .pool{font-weight:800;font-size:14.5px}
+.detail dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15.5px}
+.detail dt{font-weight:800;color:var(--soft)}
+.detail dd{margin:0}
+.cap{font-size:14.5px;color:var(--soft);margin-top:8px}
+.k1{color:var(--disney);font-weight:800}.k2{color:var(--yellow);font-weight:800}.k3{color:var(--orange);font-weight:800}.k4{color:var(--grey);font-weight:800}
+.alt{background:var(--panel)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.map div{background:var(--bg);border-radius:16px;padding:18px}
+.alt .map div{background:var(--bg)}
+.map b{font-family:Fredoka,sans-serif;font-size:19px;color:var(--pink);display:block}
+.map i{font-style:normal;font-weight:800}
+.steps{display:grid;gap:12px;margin-top:8px}
+.step{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.step b{font:600 22px/1.1 Fredoka,sans-serif;color:var(--green)}
+.step h3{margin-bottom:4px}
+.step p{margin:0}
+.germ{display:grid;gap:14px;margin-top:10px}
+.g{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:560px){.g{grid-template-columns:minmax(0,1fr)}}
+.g strong{font-family:Fredoka,sans-serif;font-size:18px;font-weight:600}
+.track{position:relative;height:22px;background:var(--panel);border-radius:6px}
+.alt .track{background:var(--bg)}
+.seg{position:absolute;top:0;bottom:0;border-radius:6px}
+.g small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-left:142px}
+@media(max-width:560px){.axis{margin-left:0}}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.fam article{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.fam ul{margin:0;padding-left:18px}
+.fam li{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.tag.on{background:var(--green);color:#fff}.tag.ex{background:var(--pink);color:#fff}
+.fam .sp{font-weight:800;color:var(--soft);font-size:14.5px;margin:-4px 0 8px}
+.fam .pc{border-top:1px solid var(--line);padding-top:8px;margin:10px 0 0;font-size:15.5px}
+.fam .rd{margin:0 0 6px}
+.xyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:8px}
+.xyg>div{background:var(--panel);border-radius:16px;padding:16px 18px}
+.xyg .pun{margin:6px 0 10px}
+.big{font:600 26px/1.15 Fredoka,sans-serif;color:var(--pink)}
+.real{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px}
+.real ul{margin:0;padding-left:18px}
+.trend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.trend article{background:var(--bg);border-radius:16px;padding:16px 18px}
+.trend p{font-size:15.5px}
+.mk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:780px){.mk{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border-radius:20px;padding:16px;text-align:center}
+@media(min-width:781px){.stage{position:sticky;top:76px}}
+#pup{width:100%;max-width:340px;display:block;margin:0 auto}
+.nm{font:600 30px/1.1 Fredoka,sans-serif;color:var(--pink);margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.ctl fieldset{border:0;padding:0;margin:0 0 14px}
+.ctl legend{font-weight:800;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border:2px solid transparent}
+.chips button[aria-pressed=true]{border-color:var(--pink);background:var(--bg)}
+.chips .sw{width:44px;height:44px;padding:0;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
+.chips .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.readout>div{background:var(--panel);border-radius:16px;padding:16px 18px}
+.readout ul{margin:0;padding-left:18px;font-size:15.5px}
+.fit{display:grid;gap:8px;margin-top:6px}
+.fit div{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14.5px}
+.fit span.t{height:14px;border-radius:6px;background:var(--bg)}
+.fit i{display:block;height:100%;border-radius:6px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.inh tr:first-child{display:none}.inh{border:0}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800;color:var(--soft)}}
+.breedbox{margin-top:28px;border-top:2px solid var(--line);padding-top:20px}
+.pen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.pen>div{background:var(--panel);border-radius:16px;padding:10px;text-align:center}
+.pen svg{width:100%;max-width:170px;display:block;margin:0 auto}
+.pen b{font:600 19px/1.1 Fredoka,sans-serif;display:block}
+.pen .kid{outline:3px solid var(--pink)}
+.pen small{font-size:13px;color:var(--soft)}
+.inh td.src{font-weight:800}
+.inh td.mu{color:var(--pink)}
+@media(max-width:600px){.stack td{text-align:start}}
+.cross{display:grid;gap:14px}
+.cx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;background:var(--bg);border-radius:16px;padding:18px}
+@media(max-width:700px){.cx{grid-template-columns:minmax(0,1fr)}}
+.cx h3{color:var(--pink)}
+.verdict{font-weight:800;color:var(--green)}
+.lab{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:800;margin:0 0 6px}
+select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
+select:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+.out{background:var(--panel);border-radius:16px;padding:18px 20px}
+.baby{font:600 clamp(26px,4vw,36px)/1.1 Fredoka,sans-serif;color:var(--pink);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:var(--bg);font-weight:800}
+.pun{max-width:420px;margin:12px 0}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.bar div{height:20px;border-radius:6px;background:var(--panel)}
+.alt .bar div{background:var(--bg)}
+.bar i{display:block;height:100%;border-radius:6px}
+.bar b{font-family:Fredoka,sans-serif;font-weight:600;text-align:right}
+.pools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pools article{border-radius:16px;padding:18px 20px;background:var(--bg);border-top:8px solid var(--c)}
+.pools .st{font-weight:800;color:var(--c)}
+.pools ul{margin:8px 0 0;padding-left:18px}
+.quiz details{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.quiz summary{font-weight:800;cursor:pointer;min-height:28px}
+.src{columns:2 320px;font-size:14.5px}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap">
+  <h1>Muppet genetics</h1>
+  <p>One founder, one old spring coat, seventy years. Every Henson lineage descends from a 1955 puppet called Kermit, radiated into a dozen niches by 1991, then split into three isolated gene pools that now evolve on their own.</p>
+  <div class="figs">
+   <div class="fig"><b>1955</b><span>Founder event: Kermit, sewn from Jim Henson's mother's coat with ping-pong-ball eyes</span></div>
+   <div class="fig"><b>3</b><span>Isolated gene pools today: Disney's Muppets Studio, Sesame Workshop, The Jim Henson Company</span></div>
+   <div class="fig"><b>1 of 11</b><span>Flagship characters still carried by their original performer (Gonzo, Dave Goelz)</span></div>
+   <div class="fig"><b>7.58M</b><span>Viewers in 8 days for the Feb 2026 Muppet Show special; no series order yet</span></div>
+  </div>
+  <p class="note">Field rules: this guide treats Muppets as a real hereditary population. Ancestry seen in canon is marked on screen; our genetic readings are marked extrapolated.</p>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#tree-sec">Family tree</a><a href="#heredity">How heredity works</a><a href="#founders">Founders</a><a href="#germline">Performer germline</a><a href="#families">Bloodlines</a><a href="#crosses">Couplings</a><a href="#xy">XY cross</a><a href="#lab">Cross lab</a><a href="#future">Future</a><a href="#creator">Creator</a><a href="#census">2026 census</a><a href="#evolution">Evolution</a><a href="#quiz">Test yourself</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="tree-sec">
+ <div class="wrap">
+  <h2>The phylogeny: twelve lineages, one root</h2>
+  <p class="cap">Tap a lineage. Colour shows who holds it now: <span class="k1">Disney (Muppets Studio)</span>, <span class="k2">Sesame Workshop</span>, <span class="k3">Jim Henson Company</span>, <span class="k4">ended before the split</span>. Pink lines are the big population events.</p>
+  <div class="tree">
+   <div id="svgbox"><svg id="tree" role="img" aria-label="Timeline tree of Henson puppet lineages from 1955 to 2026"></svg></div>
+   <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="heredity">
+ <div class="wrap">
+  <h2>Muppets inherit through four channels, not one</h2>
+  <p>Inside the Muppet world, traits pass down bloodlines. Behind the curtain, the same population is also shaped by the pattern each Muppet is built from, the performer who carries it, and the company that owns it. Each channel behaves like a different piece of biology.</p>
+  <div class="map">
+   <div><b>Build pattern = genotype</b><i>What it is.</i> Foam, fleece, felt and eye style. Designers such as Bonnie Erickson (Miss Piggy) and Caroly Wilcox (Anything Muppets) wrote the code; every rebuild is a copy with small mutations.</div>
+   <div><b>Performance = phenotype</b><i>How it expresses.</i> Same puppet, different hand, different creature. Voice, timing and personality only appear when a performer is underneath.</div>
+   <div><b>Performer succession = germline</b><i>How it is passed on.</i> A character survives only if a living performer inherits it. Recasts are the reproductive events of the Muppet world.</div>
+   <div><b>Canon = pedigree</b><i>Who it says it is related to.</i> Nephews, mothers and alien relatives are declared in story, not bred. Pedigrees are often contradictory, which is very on brand.</div>
+   <div><b>Ownership = geography</b><i>Who can breed with whom.</i> Since the 2000 and 2004 rights sales, characters in different companies rarely share a stage: textbook allopatric speciation.</div>
+   <div><b>Modular parts = horizontal transfer</b><i>The weird one.</i> Anything Muppets and Whatnots swap eyes, noses and hair with Velcro. Traits jump sideways between individuals within one episode.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="founders">
+ <div class="wrap">
+  <h2>The founder population was small and selected by sponsors</h2>
+  <div class="steps">
+   <div class="step"><b>1955</b><div><h3>Kermit, patient zero</h3><p>Built for <em>Sam and Friends</em> in Washington, D.C. Lizard-ish and not yet called a frog; the frog identity and pointed collar settled later. Every later Muppet shares his core trait: a soft, expressive mouth puppet built for the TV frame.</p></div></div>
+   <div class="step"><b>1957–66</b><div><h3>The commercial generation</h3><p>Short coffee and snack ads rewarded fast, funny, slightly violent characters (Wilkins and Wontkins, 1957). Rowlf the Dog was born for Purina Dog Chow ads in 1962 and jumped to <em>The Jimmy Dean Show</em>. A cookie-devouring snack-ad monster from 1966 became the ancestor of Cookie Monster.</p></div></div>
+   <div class="step"><b>1969</b><div><h3>Sesame Street colonises a new niche</h3><p>Big Bird, Oscar, Bert and Ernie and Cookie Monster adapt to an educational habitat. The very first episode already shows a blank Anything Muppet gaining eyes, nose and hair to become a family: the modular genome arrives on day one.</p></div></div>
+   <div class="step"><b>1970</b><div><h3>The Frackles</h3><p>Monster-like Frackles from <em>The Great Santa Claus Switch</em>. One, the Cigar Box Frackle, was picked by Henson as the basis for Gonzo. A single individual from a background population became a lead species.</p></div></div>
+   <div class="step"><b>1974</b><div><h3>Miss Piggy appears</h3><p>First seen in the <em>Herb Alpert and the TJB</em> special (ABC, Oct 13, 1974). Design by Bonnie Erickson, character by Frank Oz. By 1975 an unnamed blonde pig in the <em>Sex and Violence</em> pilot is the direct ancestor of the diva.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="germline">
+ <div class="wrap">
+  <h2>Only one flagship line is unbroken since its founding performer</h2>
+  <p>Treat each performer as an allele. When a performer dies or retires, the character goes through a bottleneck: if no one inherits it, the lineage stops. Ten of these eleven lines have already passed to a second or third carrier, and Matt Vogel and Eric Jacobson each now carry several founder lines at once.</p>
+  <div class="axis" aria-hidden="true"><span>1955</span><span>1975</span><span>1990</span><span>2005</span><span>2026</span></div>
+  <div class="germ" id="germ"></div>
+  <p class="cap">Handover years are approximate; many recasts overlapped with understudy work (Eric Jacobson covered Oscar from 2015, for example). Grey gaps are years with no regular performer.</p>
+ </div>
+</section>
+
+<section class="band" id="families">
+ <div class="wrap">
+  <h2>Bloodline analysis: what each Muppet's ancestry says</h2>
+  <p>From here on, Muppets are a real hereditary population. Every card separates what the canon shows on screen from our genetic reading of it. Where canon is thin, the reading says so.</p>
+  <p class="cap"><span class="tag on">On screen</span> canon you can watch &nbsp; <span class="tag ex">Extrapolated</span> our genetics, built on that canon</p>
+  <div class="fam" id="lines"></div>
+ </div>
+</section>
+
+<section class="band alt" id="crosses">
+ <div class="wrap">
+  <h2>Documented couplings break every rule of Mendel</h2>
+  <p>Henson's world has a handful of real pairings and one famous division. Run them through genetics and the results are delightfully impossible.</p>
+  <div class="cross">
+   <div class="cx"><div><h3>Kermit × Miss Piggy (frog × pig)</h3><p>The longest-running pairing in the population. They "marry" in <em>The Muppets Take Manhattan</em> (1984), with Piggy insisting it was real, and break up on ABC's <em>The Muppets</em> (2015).</p></div><div><p class="verdict">Offspring on record: none.</p><p>But Piggy's daydream of growing up with Kermit in that 1984 film spawned <em>Muppet Babies</em>, which is reproduction by regression: the pair produced younger versions of the whole cast instead of children.</p></div></div>
+   <div class="cx"><div><h3>Gonzo × Camilla (alien × chicken)</h3><p>A stable cross-kingdom bond across decades of shows and films.</p></div><div><p class="verdict">Offspring on record: none.</p><p>Genetic distance: interplanetary. Even fiction declined to try.</p></div></div>
+   <div class="cx"><div><h3>Earl × Fran Sinclair (Megalosaurus × Allosaurus)</h3><p>The only fertile mixed-species couple in the Henson canon, from <em>Dinosaurs</em> (ABC, 1991–94).</p></div><div><p class="verdict">Offspring: three, of three different species.</p><p>Robbie is a Hypsilophodon, Charlene a Protoceratops, and only Baby Sinclair matches Dad as a Megalosaurus. One in three offspring resembles either parent. The lineage ended in-story with an Ice Age in the 1994 finale: the only Henson line to go literally extinct.</p></div></div>
+   <div class="cx"><div><h3>The urSkeks (one becomes two)</h3><p>In <em>The Dark Crystal</em>, each urSkek was split into a cruel Skeksis and a gentle urRu (Mystic).</p></div><div><p class="verdict">A reverse cross.</p><p>Not two parents making one child, but one organism splitting into two linked halves: when a Skeksis dies, its urRu twin dies too. Closest real analogy: genetic linkage taken to its logical, terrifying end.</p></div></div>
+   <div class="cx"><div><h3>Fraggles, Doozers and Gorgs</h3><p>Not a cross but an ecosystem from <em>Fraggle Rock</em> (1983).</p></div><div><p class="verdict">Mutualism.</p><p>Doozers build; Fraggles eat the buildings; Doozers happily build more in the space. A tidy lesson in interdependence wearing a hard hat.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="xy">
+ <div class="wrap">
+  <h2>The XY question: Kermit &times; Miss Piggy</h2>
+  <p>Assume Muppet frogs and pigs both use the mammal system: females are XX, males XY. Miss Piggy (XX) can only pass on an X. Kermit (XY) passes an X to every daughter and a Y to every son. Now hang two traits on those chromosomes.</p>
+  <div class="xyg">
+   <div><h3>Sex chromosomes</h3><table class="pun"><tr><th></th><th>Kermit X</th><th>Kermit Y</th></tr><tr><th>Piggy X</th><td>XX daughter</td><td>XY son</td></tr><tr><th>Piggy X</th><td>XX daughter</td><td>XY son</td></tr></table><p>Half daughters, half sons, decided entirely by Kermit.</p></div>
+   <div><h3>X-linked spotlight gene</h3><table class="pun"><tr><th></th><th>Kermit X</th><th>Kermit Y</th></tr><tr><th>Piggy X<sup>S</sup></th><td>X<sup>S</sup>X carrier</td><td>X<sup>S</sup>Y diva</td></tr><tr><th>Piggy X<sup>S</sup></th><td>X<sup>S</sup>X carrier</td><td>X<sup>S</sup>Y diva</td></tr></table><p>Piggy has two copies of a recessive spotlight allele (S). Every son gets one, has no second X to mask it, and becomes a diva. Every daughter carries it quietly, masked by Kermit's X.</p></div>
+   <div><h3>Y-linked banjo gene</h3><p class="big">100% of sons. 0% of daughters.</p><p>A gene on Kermit's Y passes only from father to son, so every son inherits the banjo and none of the daughters do. Sons get both: divas who play the banjo.</p></div>
+  </div>
+  <div class="real">
+   <h3>Why it would not work in real biology</h3>
+   <ul>
+    <li><strong>Chromosome counts clash.</strong> Pigs have 38 chromosomes; common true frogs have about 26. Even horse &times; donkey (64 versus 62) only gives a sterile mule.</li>
+    <li><strong>The sex systems may not match.</strong> Many frogs have sex chromosomes that look identical under a microscope, and some, like the African clawed frog, use a ZW system where the female carries the odd chromosome. If Kermit is a ZW frog he is ZZ, every child gets one Z and one X, and nobody gets a Y or a W: sex undetermined.</li>
+    <li><strong>Frog sex can drift.</strong> In some frog species, environment and hormone-like pollutants can shift tadpoles from one sex to the other, so the square above is a best case.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>Cross lab</h2>
+  <p>Pick two creatures from any lineage, now including Fraggle Rock and The Dark Crystal. Each parent carries its signature temperament plus Henson's recessive allele, <strong>sincerity</strong>, which every Muppet seems to carry. The Punnett square does the rest. Predictions are extrapolated; a canon note appears when the pairing exists on screen.</p>
+  <div class="lab">
+   <form id="labform">
+    <label for="pa">Parent A</label><select id="pa"></select>
+    <label for="pb">Parent B</label><select id="pb"></select>
+    <button type="button" id="swap">Swap parents</button>
+   </form>
+   <div class="out" id="out" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="future">
+ <div class="wrap">
+  <h2>Where Muppet evolution is heading</h2>
+  <p>Read the last fifteen years as a fossil record and four pressures stand out. Each card pairs what is already happening with where it points. Projections are extrapolated.</p>
+  <div class="trend">
+   <article><h3>Selection by curriculum</h3><p><span class="tag on">Observed</span> Sesame Street's newest characters arrive to fill a real-world niche: Julia, who is autistic (2017), Karli, in foster care (2019), Wes and Elijah for racial literacy (2021), Ji-Young, Korean American (2021).</p><p><span class="tag ex">Projected</span> Most new Muppets will be born on Sesame Street, each built around a specific child's experience. Expect characters for climate anxiety, digital life and new family shapes.</p></article>
+   <article><h3>A shrinking performer gene pool</h3><p><span class="tag on">Observed</span> A few performers now carry many founder lines (Matt Vogel: Kermit, Big Bird and the Count).</p><p><span class="tag ex">Projected</span> More recasts as founder-era performers retire, plus training programmes to widen the pool. Characters designed so several performers can share them will be favoured.</p></article>
+   <article><h3>Habitat shift to streaming</h3><p><span class="tag on">Observed</span> Each pool now lives on a different platform: Disney+, Netflix with PBS Kids, Apple TV+ and live tours.</p><p><span class="tag ex">Projected</span> Short-form and live stage adaptations grow; crossovers between the three pools stay rare. Expect characters tuned for 1 to 5 minute clips and touring durability.</p></article>
+   <article><h3>Hybrid bodies</h3><p><span class="tag on">Observed</span> The Henson Company has run digital puppetry for years, and the Creature Shop blends animatronics with hand puppets.</p><p><span class="tag ex">Projected</span> More characters that exist as a physical puppet and a performed digital twin at the same time. The felt line survives because audiences keep choosing it, as the 2026 special showed.</p></article>
+  </div>
+  <h3 style="margin-top:26px">What a 2030s Muppet probably looks like</h3>
+  <div class="bars" id="trendbars"></div>
+  <p class="cap">Our forecast of trait frequency among new characters, built from the trends above. Not measured data.</p>
+ </div>
+</section>
+
+<section class="band" id="creator">
+ <div class="wrap">
+  <h2>Muppet creator</h2>
+  <p>Build a creature from the population's real gene pool. Every part you pick shows which lineage it came from, and the readout tells you which of the three pools would adopt it. Hit Mutate to roll a random genome, or start from a founder.</p>
+  <div class="mk">
+   <div class="stage">
+    <svg id="pup" viewBox="0 0 300 330" role="img" aria-label="Your Muppet"></svg>
+    <div class="nm" id="cname"></div>
+    <div class="row"><button type="button" id="mut">Mutate</button><button type="button" id="undo" class="ghost">Undo</button><button type="button" id="copy" class="ghost">Copy card</button></div>
+    <p class="cap" id="copied" aria-live="polite"></p>
+   </div>
+   <div class="ctl" id="ctl"></div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="breedbox">
+   <h3>Breeding pen</h3>
+   <p>Save the creature on stage as parent A, build or mutate a second one and save it as parent B, then breed. Each trait comes from one parent at random, with an 8% chance of a fresh mutation. Temperament follows the dominance rules: each parent passes either its own temperament or the hidden sincerity allele.</p>
+   <div class="row" style="justify-content:flex-start"><button type="button" id="setA" class="ghost">Save stage as parent A</button><button type="button" id="setB" class="ghost">Save stage as parent B</button><button type="button" id="breed">Breed</button><button type="button" id="keep" class="ghost">Put child on stage</button></div>
+   <div class="pen" id="pen"></div>
+   <div class="scroll"><table class="stack inh" id="inh"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="census">
+ <div class="wrap">
+  <h2>2026 census: three pools, all alive, none booming</h2>
+  <div class="pools">
+   <article style="--c:var(--disney)"><h3>Disney · The Muppets Studio</h3><p class="st">Healthy, not breeding</p><ul><li><em>The Muppet Show</em> special aired Feb 4, 2026 on Disney+ and ABC, with Sabrina Carpenter; about 7.58M viewers in its first 8 days.</li><li>Won four Emmys, including Outstanding Variety Special, the same month the show turned 50 (Sept 2026).</li><li>No series order as of December 2026. Deadline reported the partners could not agree on a series premise; Seth Rogen said on Dec 17 he would love to keep making it.</li></ul></article>
+   <article style="--c:var(--yellow)"><h3>Sesame Workshop</h3><p class="st">Migrated to a new habitat</p><ul><li>Season 56, a reimagined format, launched Nov 10, 2025 on Netflix and PBS Kids the same day, in three drops of four half-hours.</li><li>Netflix also took about 90 hours of earlier episodes after HBO and Max declined to renew.</li><li>Sesame Workshop cut staff in March 2025 ahead of production. Co-productions keep the line spread across many countries.</li></ul></article>
+   <article style="--c:var(--orange)"><h3>The Jim Henson Company</h3><p class="st">Dispersing by stage and screen</p><ul><li><em>Fraggle Rock: Back to the Rock LIVE</em> began its second national tour in Sept 2026.</li><li><em>Labyrinth</em> turned 40; the company marked it at New York Comic Con 2026. Sequel reports conflict, so treat any "Labyrinth 2" as unconfirmed.</li><li>A Fraggle Rock film is in development with New Regency; Brian Henson says the company is still developing in the Dark Crystal universe.</li></ul></article>
+  </div>
+  <h3 style="margin-top:30px">Recorded population (Muppet Wiki, the field's census bureau)</h3>
+  <div class="bars" id="bars"></div>
+  <p class="cap">Character counts are old snapshots (the wiki's first anniversary and 2011); no current character-only figure was retrievable, and the 2026 figure counts all pages, not just characters. The direction is clear: the documented population keeps growing even when new production slows.</p>
+ </div>
+</section>
+
+<section class="band" id="evolution">
+ <div class="wrap">
+  <h2>How the population evolved</h2>
+  <div class="steps">
+   <div class="step"><b>1955</b><div><h3>Founder effect</h3><p>A tiny cast and a few performers (Henson, Jane Henson, later Frank Oz and Jerry Nelson) fixed traits that never left: wide mouths, eyes that "focus", and comedy timed for the TV frame.</p></div></div>
+   <div class="step"><b>1962–75</b><div><h3>Selection by sponsor</h3><p>Advertising rewarded punchy, chaotic characters. Rowlf and the proto-Cookie Monster both came out of this pressure.</p></div></div>
+   <div class="step"><b>1969–91</b><div><h3>Adaptive radiation</h3><p>Sesame Street (education), The Muppet Show (variety), Fraggle Rock (ecology), The Dark Crystal and Labyrinth (fantasy realism), Dinosaurs (animatronic sitcom). One family filled almost every TV niche. Fun convergence: early Muppet Show Whatnots were Fraggle-shaped seven years before Fraggles existed.</p></div></div>
+   <div class="step"><b>1990</b><div><h3>The bottleneck</h3><p>Jim Henson dies in May 1990. Kermit, Rowlf, Ernie, the Swedish Chef, Waldorf and Dr. Teeth lose their founder in one event. Most survived; Ernie's line went three years without a regular performer.</p></div></div>
+   <div class="step"><b>2000–04</b><div><h3>Vicariance: the population splits</h3><p>The Sesame characters go to Sesame Workshop (2000); Disney buys the Muppets and Bear in the Big Blue House (2004); the Henson family keeps Fraggle Rock and the Creature Shop worlds. Shared stages like <em>A Muppet Family Christmas</em> become nearly impossible.</p></div></div>
+   <div class="step"><b>2012–18</b><div><h3>Second-generation turnover</h3><p>Elmo, the Count, Kermit, Ernie and Big Bird all pass to new performers. A few carriers (Vogel, Jacobson, Linz, Barretta) now hold many founder lines: high fitness, low diversity.</p></div></div>
+   <div class="step"><b>2026</b><div><h3>Stable, aging, waiting</h3><p>All three pools are extant, beloved and well documented, but new-character birth rate is low. The Muppet Show special proved the old variety genome still thrives; whether it reproduces into a series is Disney's call.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt quiz" id="quiz">
+ <div class="wrap">
+  <h2>Test yourself</h2>
+  <p>Answer in your head first, then open. Retrieval beats rereading.</p>
+  <details><summary>Which background puppet population produced Gonzo, and in what year?</summary><p>The Frackles of <em>The Great Santa Claus Switch</em>, 1970 (the Cigar Box Frackle).</p></details>
+  <details><summary>Why does ownership act like geography in this model?</summary><p>After the 2000 and 2004 rights sales, characters in different companies rarely appear together, so the lineages diverge in isolation, like populations separated by a river or a mountain range.</p></details>
+  <details><summary>Which Henson couple had fertile offspring, and why is it the strongest evidence against Mendelian Muppets?</summary><p>Earl and Fran Sinclair. Their three children are three different species, and only one matches either parent.</p></details>
+  <details><summary>Kermit has a Y-linked banjo gene. What share of his children with Miss Piggy inherit it?</summary><p>All of the sons and none of the daughters: the Y passes only from father to son.</p></details>
+  <details><summary>Which flagship character still has its original performer?</summary><p>Gonzo, performed by Dave Goelz since 1976.</p></details>
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ul class="src">
+   <li><a href="https://en.wikipedia.org/wiki/The_Muppet_Show_(2026_TV_special)">The Muppet Show (2026 TV special), Wikipedia</a></li>
+   <li><a href="https://deadline.com/2025/09/the-muppet-show-disney-plus-seth-rogen-sabrina-carpenter-pilot-1236546510/">Deadline: special set as a backdoor pilot (Sept 2025)</a></li>
+   <li><a href="https://deadline.com/2026/09/the-muppet-show-special-series-order-status-ratings-emmys-1237073613/">Deadline: series order status after four Emmys (Sept 2026)</a></li>
+   <li><a href="https://www.laughingplace.com/disney-entertainment/muppet-show-no-disney-plus-series-order-after-emmys/">Laughing Place: viewers and Emmys, no series order</a></li>
+   <li><a href="https://particle.news/story/seth-rogen-urges-more-the-muppet-show-episodes-as-disney-holds-off">Seth Rogen urges more episodes (Dec 2026)</a></li>
+   <li><a href="https://sesameworkshop.org/about-us/press-room/sesame-streets-new-reimagined-season-launches-monday-november-10-on-netflix-and-pbs-kids/">Sesame Workshop: Season 56 launch on Netflix and PBS Kids</a></li>
+   <li><a href="https://current.org/2025/05/sesame-workshop-announces-co-distribution-deal-with-netflix-pbs-kids/">Current: Netflix and PBS Kids co-distribution deal</a></li>
+   <li><a href="https://www.cnn.com/2025/05/19/entertainment/sesame-street-netflix">CNN: Sesame Street moves to Netflix</a></li>
+   <li><a href="https://www.henson.com/jim-hensons-fraggle-rock-back-to-the-rock-live-keeps-rockin-for-its-second-national-tour/">Henson Company: Fraggle Rock LIVE second tour</a></li>
+   <li><a href="https://themainstreetmouse.com/2026/10/10/the-jim-henson-company-brings-labyrinth-40th-anniversary-and-fraggle-rock-merch-to-nycc-2026/">Labyrinth 40th at NYCC 2026</a></li>
+   <li><a href="https://collider.com/dark-crystal-sequel-update-brian-henson/">Collider: Dark Crystal update from Brian Henson</a></li>
+   <li><a href="https://screenrant.com/labyrinth-2-confirmation-updates/">Screen Rant: Labyrinth 2 reports</a></li>
+   <li><a href="https://www.toughpigs.com/?p=86294">ToughPigs: Muppet Wiki reaches 50,000 articles</a></li>
+   <li><a href="https://muppet.fandom.com/wiki/Muppet_Wiki">Muppet Wiki: about the wiki</a></li>
+   <li><a href="https://muppet.fandom.com/wiki/Anything_Muppets">Muppet Wiki: Anything Muppets</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Kermit_the_Frog">Wikipedia: Kermit the Frog</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Miss_Piggy">Wikipedia: Miss Piggy</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Gonzo_(Muppet)">Wikipedia: Gonzo</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Dinosaurs_(TV_series)">Wikipedia: Dinosaurs (TV series)</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Characters_and_races_of_The_Dark_Crystal">Wikipedia: Characters and races of The Dark Crystal</a></li>
+   <li><a href="https://darkcrystal.fandom.com/wiki/Great_Division">Dark Crystal Wiki: the Great Division</a></li>
+   <li><a href="https://www.toughpigs.com/?p=67316">ToughPigs: recasting of Sesame Street characters</a></li>
+   <li><a href="https://www.toughpigs.com/?p=4644">ToughPigs: recasting of Muppet Show characters</a></li>
+  </ul>
+  <footer><p>An affectionate fan explainer. Muppets and related characters belong to their respective owners.</p></footer>
+ </div>
+</section>
+
+<script>
+{
+const POOL={d:'var(--disney)',s:'var(--yellow)',h:'var(--orange)',x:'var(--grey)'};
+const POOLNAME={d:'Disney · The Muppets Studio',s:'Sesame Workshop',h:'The Jim Henson Company',x:'Ended before the rights split'};
+const L=[
+ {id:'sam',n:'Sam and Friends',seg:[[1955,1961]],p:null,b:null,pool:'x',st:'Ended 1961',genes:'Founder population. Kermit (1955), Sam, Yorick, Harry the Hipster.',notes:'Five-minute local TV show in Washington, D.C. Every later lineage traces back here.'},
+ {id:'ads',n:'Ad Muppets',seg:[[1957,1969]],p:'sam',b:1957,pool:'x',st:'Ended',genes:'Wilkins and Wontkins (1957), Rowlf (1962, Purina), the 1966 snack-ad monster that became Cookie Monster.',notes:'Sponsor selection favoured fast, chaotic comedy.'},
+ {id:'var',n:'TV variety and specials',seg:[[1963,1975]],p:'ads',b:1963,pool:'x',st:'Merged into The Muppets',genes:'Rowlf on The Jimmy Dean Show, the 1970 Frackles (Gonzo\u2019s ancestor), proto-Piggy (1974), the 1975 Sex and Violence pilot.',notes:'The incubator for The Muppet Show cast.'},
+ {id:'mup',n:'The Muppets',seg:[[1976,2026]],p:'var',b:1976,pool:'d',st:'Extant',genes:'Kermit, Piggy, Fozzie, Gonzo, Animal, Rowlf, Statler and Waldorf, Whatnots.',notes:'The Muppet Show (1976\u201381), eight-plus films, Muppets Tonight (1996), ABC\u2019s The Muppets (2015), Muppets Mayhem (2023), the 2026 special. Disney since 2004.'},
+ {id:'bab',n:'Muppet Babies',seg:[[1984,1991],[2018,2022]],p:'mup',b:1984,pool:'d',st:'Dormant since 2022',genes:'Juvenile forms of the main cast.',notes:'Born from Piggy\u2019s daydream in The Muppets Take Manhattan (1984). Animated, so technically a puppet line that left puppetry.'},
+ {id:'ses',n:'Sesame Street',seg:[[1969,2026]],p:'ads',b:1969,pool:'s',st:'Extant (Netflix + PBS Kids)',genes:'Big Bird, Oscar, Bert and Ernie, Cookie Monster, Grover, the Count, Elmo, Abby Cadabby, Anything Muppets.',notes:'Muppet characters sold to Sesame Workshop in 2000. Season 56 launched Nov 10, 2025.'},
+ {id:'int',n:'Sesame co-productions',seg:[[1972,2026]],p:'ses',b:1972,pool:'s',st:'Extant',genes:'Local species adapted to each country, alongside the core cast.',notes:'International versions began in the early 1970s; the line is the most widely dispersed in the family.'},
+ {id:'fra',n:'Fraggle Rock',seg:[[1983,1987],[2020,2020],[2022,2024]],p:'mup',b:1983,pool:'h',st:'Extant (live tour 2026)',genes:'Fraggles, Doozers, Gorgs, Marjory the Trash Heap.',notes:'HBO 1983\u201387, Rock On! shorts (2020), Back to the Rock on Apple TV+ (2022\u201324). A film is in development with New Regency.'},
+ {id:'dc',n:'The Dark Crystal',seg:[[1982,1982],[2019,2019]],p:'mup',b:1982,pool:'h',st:'Dormant',genes:'Skeksis, urRu (Mystics), Gelfling, Podlings, Aughra.',notes:'Film 1982; Age of Resistance on Netflix (2019). The Henson Company says it is still developing in this world.'},
+ {id:'lab',n:'Labyrinth',seg:[[1986,1986]],p:'dc',b:1986,pool:'h',st:'Dormant (40th in 2026)',genes:'Goblins, Hoggle, Ludo, Sir Didymus, the Fireys.',notes:'Shares Creature Shop and Brian Froud design genes with The Dark Crystal. Sequel reports conflict.'},
+ {id:'din',n:'Dinosaurs',seg:[[1991,1994]],p:'dc',b:1991,pool:'d',st:'Extinct (in-story Ice Age)',genes:'The Sinclairs: Megalosaurus, Allosaurus, Hypsilophodon, Protoceratops.',notes:'ABC, 65 episodes. Animatronic heads from the Creature Shop line. The finale ends the species with an Ice Age.'},
+ {id:'bear',n:'Bear in the Big Blue House',seg:[[1997,2006]],p:'mup',b:1997,pool:'d',st:'Dormant',genes:'Bear, Ojo, Tutter, Treelo, Pip and Pop.',notes:'Preschool line. Went to Disney with the Muppets in 2004.'}
+];
+const EV=[[1990,'Henson dies'],[2000,'Sesame split'],[2004,'Disney buys']];
+const svg=document.getElementById('tree'),box=document.getElementById('svgbox'),det=document.getElementById('detail');
+const NS='http://www.w3.org/2000/svg';
+let sel='mup';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){
+ sel=id;const l=L.find(x=>x.id===id);
+ const yrs=l.seg.map(s=>s[0]===s[1]?s[0]:s[0]+'\u2013'+(s[1]===2026&&l.st.startsWith('Extant')?'now':s[1])).join(', ');
+ det.innerHTML='<h3>'+esc(l.n)+'</h3><div class="pool" style="color:'+POOL[l.pool]+'">'+esc(POOLNAME[l.pool])+'</div><dl><dt>Years</dt><dd>'+esc(yrs)+'</dd><dt>Status</dt><dd>'+esc(l.st)+'</dd><dt>Gene pool</dt><dd>'+esc(l.genes)+'</dd><dt>Notes</dt><dd>'+esc(l.notes)+'</dd></dl>';
+ svg.querySelectorAll('.lane').forEach(g=>g.classList.toggle('on',g.dataset.id===id));
+}
+function draw(){
+ const W=box.clientWidth||700,R=34,top=40,H=top+L.length*R+10;
+ const left=8,right=W-10,x=y=>left+(y-1953)/(2027-1953)*(right-left);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+ let s='';
+ const ticks=W<520?[1955,1980,2005]:[1955,1965,1975,1985,1995,2005,2015,2025];
+ ticks.forEach(t=>{s+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--line)"/><text class="yr" x="'+x(t)+'" y="'+(top-14)+'" text-anchor="middle">'+t+'</text>'});
+ EV.forEach(([y,t],i)=>{s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--pink)" stroke-dasharray="4 4" stroke-width="1.5"/>'});
+ const yOf=id=>top+L.findIndex(l=>l.id===id)*R+R/2+4;
+ L.forEach(l=>{
+  if(!l.p)return;
+  const y1=yOf(l.p),y2=yOf(l.id),bx=x(l.b);
+  s+='<path d="M'+bx+' '+y1+' C'+bx+' '+(y1+y2)/2+' '+bx+' '+(y1+y2)/2+' '+(bx+6)+' '+y2+'" fill="none" stroke="var(--soft)" stroke-width="1.5" opacity=".7"/>';
+ });
+ L.forEach((l,i)=>{
+  const y=yOf(l.id),c=POOL[l.pool],x0=x(l.seg[0][0]);
+  let g='<g class="lane'+(l.id===sel?' on':'')+'" data-id="'+l.id+'" tabindex="0" role="button" aria-label="'+esc(l.n)+'"><rect class="hit" x="0" y="'+(y-R/2-4)+'" width="'+W+'" height="'+R+'" rx="8" fill="transparent"/>';
+  const last=l.seg[l.seg.length-1];
+  if(l.seg.length>1)g+='<line x1="'+x0+'" x2="'+x(last[1])+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>';
+  l.seg.forEach(([a,b])=>{
+   const w=Math.max(8,x(b)-x(a));
+   g+='<rect x="'+x(a)+'" y="'+(y-5)+'" width="'+w+'" height="10" rx="5" fill="'+c+'"/>';
+  });
+  if(l.st.startsWith('Extant'))g+='<path d="M'+(x(last[1])+4)+' '+(y-6)+' l8 6 l-8 6z" fill="'+c+'"/>';
+  if(l.st.startsWith('Extinct'))g+='<text x="'+(x(last[1])+6)+'" y="'+(y+4)+'" fill="var(--soft)">\u2020</text>';
+  const lab=esc(l.n),tw=lab.length*7.2,ax=x0+tw+8>right?Math.max(left,right-tw):x0;
+  g+='<text x="'+ax+'" y="'+(y-9)+'">'+lab+'</text></g>';
+  s+=g;
+ });
+ EV.forEach(([y,t])=>{});
+ svg.innerHTML=s;
+ const evlab=W<520?[]:EV;
+ evlab.forEach(([y,t])=>{const tx=document.createElementNS(NS,'text');tx.setAttribute('class','ev');tx.setAttribute('x',x(y)+4);tx.setAttribute('y',H-6);tx.textContent=t;svg.appendChild(tx)});
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.lane');if(g)show(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.lane');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
+const ro=new ResizeObserver(()=>{draw();show(sel)});ro.observe(box);
+draw();show(sel);
+
+/* Germline */
+const PC=['var(--green)','var(--pink)','var(--yellow)','var(--orange)'];
+const G=[
+ ['Kermit',[['Jim Henson',1955,1990],['Steve Whitmire',1990,2016],['Matt Vogel',2017,2026]]],
+ ['Rowlf',[['Jim Henson',1962,1990],['Bill Barretta',1996,2026]]],
+ ['Ernie',[['Jim Henson',1969,1990],['Steve Whitmire',1993,2014],['Peter Linz',2017,2026]]],
+ ['Big Bird',[['Caroll Spinney',1969,2018],['Matt Vogel',2018,2026]]],
+ ['Oscar',[['Caroll Spinney',1969,2018],['Eric Jacobson',2018,2026]]],
+ ['Cookie Monster',[['Frank Oz',1969,2001],['David Rudman',2001,2026]]],
+ ['The Count',[['Jerry Nelson',1972,2012],['Matt Vogel',2012,2026]]],
+ ['Miss Piggy',[['Frank Oz',1974,2002],['Eric Jacobson',2002,2026]]],
+ ['Fozzie',[['Frank Oz',1976,2000],['Eric Jacobson',2002,2026]]],
+ ['Gonzo',[['Dave Goelz',1976,2026]]],
+ ['Elmo',[['Brian Muehl, Richard Hunt',1980,1985],['Kevin Clash',1985,2012],['Ryan Dillon',2013,2026]]]
+];
+const pct=y=>(y-1955)/(2026-1955)*100;
+document.getElementById('germ').innerHTML=G.map(([n,ps])=>'<div class="g"><strong>'+n+'</strong><div><div class="track">'+ps.map((p,i)=>'<span class="seg" title="'+p[0]+'" style="left:'+pct(p[1])+'%;width:'+Math.max(.8,pct(p[2])-pct(p[1]))+'%;background:'+PC[i%PC.length]+'"></span>').join('')+'</div><small>'+ps.map(p=>p[0]+' '+p[1]+'\u2013'+(p[2]===2026?'':p[2])).join(' \u00b7 ')+'</small></div></div>').join('');
+
+/* Cross lab */
+const T=['chaos','ferocity','hunger','scheming','diva','daredevil','pomp','grouch','crankiness','bluster','bravado','frazzle','worry','puns','curiosity','courage','industry','earnestness','wisdom','dreaminess','agreeableness','sunshine','steadiness','zen','serenity'];
+const C=[
+ {g:'The Muppets',n:'Kermit',sp:'frog',cov:'green felt',t:'frazzle'},
+ {g:'The Muppets',n:'Miss Piggy',sp:'pig',cov:'pink fleece',t:'diva'},
+ {g:'The Muppets',n:'Fozzie',sp:'bear',cov:'orange fur',t:'puns'},
+ {g:'The Muppets',n:'Gonzo',sp:'alien (formerly a Whatever)',cov:'blue fleece',t:'daredevil'},
+ {g:'The Muppets',n:'Camilla',sp:'chicken',cov:'feathers',t:'serenity'},
+ {g:'The Muppets',n:'Animal',sp:'unknown',cov:'magenta shag',t:'chaos'},
+ {g:'Sesame Street',n:'Elmo',sp:'monster',cov:'red fur',t:'sunshine'},
+ {g:'Sesame Street',n:'Cookie Monster',sp:'monster',cov:'blue fur',t:'hunger'},
+ {g:'Sesame Street',n:'Oscar',sp:'grouch',cov:'green fur',t:'grouch'},
+ {g:'Fraggle Rock',n:'Gobo Fraggle',sp:'Fraggle',cov:'orange fleece',t:'curiosity'},
+ {g:'Dinosaurs',n:'Earl Sinclair',sp:'Megalosaurus',cov:'animatronic hide',t:'bluster'},
+ {g:'Dinosaurs',n:'Fran Sinclair',sp:'Allosaurus',cov:'animatronic hide',t:'steadiness'},
+ {g:'Fraggle Rock',n:'Red Fraggle',sp:'Fraggle',cov:'red fleece and yarn pigtails',t:'bravado'},
+ {g:'Fraggle Rock',n:'Wembley Fraggle',sp:'Fraggle',cov:'pale green fleece',t:'agreeableness'},
+ {g:'Fraggle Rock',n:'Mokey Fraggle',sp:'Fraggle',cov:'lavender fleece',t:'dreaminess'},
+ {g:'Fraggle Rock',n:'Boober Fraggle',sp:'Fraggle',cov:'teal fleece under a cap',t:'worry'},
+ {g:'Fraggle Rock',n:'Cotterpin Doozer',sp:'Doozer',cov:'green skin and a hard hat',t:'industry'},
+ {g:'Fraggle Rock',n:'Junior Gorg',sp:'Gorg',cov:'giant blue fur',t:'pomp'},
+ {g:'Fraggle Rock',n:'Marjory the Trash Heap',nm:'Marjory',sp:'sentient compost',cov:'coffee grounds and orange peel',t:'wisdom'},
+ {g:'The Dark Crystal',n:'Jen',sp:'Gelfling',cov:'Gelfling skin and a woven tunic',t:'earnestness'},
+ {g:'The Dark Crystal',n:'Kira',sp:'Gelfling',cov:'Gelfling skin and wings',t:'courage'},
+ {g:'The Dark Crystal',n:'skekSo the Emperor',nm:'skekSo',sp:'Skeksis',cov:'jewelled robes over a vulture beak',t:'scheming'},
+ {g:'The Dark Crystal',n:'urSu the Master',nm:'urSu',sp:'urRu (Mystic)',cov:'a ridged shell and long braids',t:'zen'},
+ {g:'The Dark Crystal',n:'Aughra',sp:'Aughra (one of a kind)',cov:'curled horns and one roving eye',t:'crankiness'},
+ {g:'The Dark Crystal',n:'Fizzgig',sp:'Fizzgig',cov:'mostly fur, mostly teeth',t:'ferocity'}
+];
+const CANON={};
+[['Kermit','Miss Piggy','Canon: a long on-and-off couple, "married" in The Muppets Take Manhattan (1984). No children on record; the closest thing is Muppet Babies.'],
+ ['Gonzo','Camilla','Canon: a devoted couple for decades. No offspring on record.'],
+ ['Earl Sinclair','Fran Sinclair','Canon: married with three children, a Hypsilophodon, a Protoceratops and a Megalosaurus. The square below is already wrong, which is the point.'],
+ ['Jen','Kira','Canon: the two Gelflings who heal the Crystal in the 1982 film, and a pair by the end. Kira carries a trait Jen lacks: wings, which only female Gelflings grow. No offspring on record.'],
+ ['skekSo the Emperor','urSu the Master','Canon: not a couple but two halves of one urSkek, and they die in the same moment at the start of the 1982 film. Cross them and you do not get a child; you get the original urSkek back.'],
+ ['Kira','Fizzgig','Canon: Fizzgig is Kira\'s pet, not her match. Expect a very loyal, very bitey hybrid.']
+].forEach(([a,b,t])=>CANON[[a,b].sort().join('|')]=t);
+const RULE=(a,b)=>{const s=[a.sp,b.sp];
+ if(s.includes('Doozer')&&s.includes('Fraggle'))return 'Canon: mutualism, not romance. Fraggles eat Doozer buildings and Doozers happily build more in the gap.';
+ if(s.includes('Gorg')&&s.includes('Fraggle'))return 'Canon: the Gorgs treat Fraggles as garden pests, and Junior spends much of the series trying to catch them.';
+ if(s.includes('sentient compost')&&s.includes('Fraggle'))return 'Canon: Marjory is the Fraggles\' oracle, consulted with her rat attendants Philo and Gunge.';
+ if(s.includes('Skeksis')&&s.includes('Gelfling'))return 'Canon: the Skeksis hunted the Gelflings almost to extinction. This cross would not survive the first scene.';
+ return '';};
+const pa=document.getElementById('pa'),pb=document.getElementById('pb'),out=document.getElementById('out');
+const grp=[...new Set(C.map(c=>c.g))];
+const opts=grp.map(g=>'<optgroup label="'+g+'">'+C.map((c,i)=>c.g===g?'<option value="'+i+'">'+c.n+'</option>':'').join('')+'</optgroup>').join('');
+pa.innerHTML=opts;pb.innerHTML=opts;pa.value='0';pb.value='1';
+const dom=(a,b)=>T.indexOf(a)<=T.indexOf(b)?a:b;
+const ph=(x,y)=>x==='sincerity'&&y==='sincerity'?'sincerity':dom(x==='sincerity'?y:x,y==='sincerity'?x:y);
+function name(a,b){const A=(a.nm||a.n).split(' ')[0],B=(b.nm||b.n).split(' ').pop();return A.slice(0,Math.ceil(A.length/2))+B.slice(Math.floor(B.length/2)).toLowerCase()}
+function cross(){
+ const a=C[+pa.value],b=C[+pb.value];
+ const ga=[a.t,'sincerity'],gb=[b.t,'sincerity'];
+ const cells=[];ga.forEach(x=>gb.forEach(y=>cells.push(ph(x,y))));
+ const tally={};cells.forEach(c=>tally[c]=(tally[c]||0)+25);
+ const key=[a.n,b.n].sort().join('|');
+ let h='';
+ if(a===b)h+='<div class="baby">Clone: '+a.n+' II</div><p>Self-crossing produces a recast, not a child. See the performer germline above.</p>';
+ else{const an=w=>(/^[aeiou]/i.test(w)?'An ':'A ')+w;h+='<div class="baby">'+name(a,b)+'</div><p>'+(a.sp===b.sp?an('purebred '+a.sp):an(a.sp+' \u00d7 '+b.sp+' hybrid'))+' in '+a.cov+', with '+b.cov+' patches.</p>'}
+ h+='<table class="pun"><tr><th></th><th>'+b.t+'</th><th>sincerity</th></tr>'+ga.map((x,i)=>'<tr><th>'+x+'</th>'+gb.map((y,j)=>'<td>'+cells[i*2+j]+'</td>').join('')+'</tr>').join('')+'</table>';
+ h+='<p><strong>Temperament odds:</strong> '+Object.entries(tally).map(([k,v])=>k+' '+v+'%').join(', ')+'.</p>';
+ h+='<p class="cap">Dominance order (most to least): '+T.join(' \u203a ')+'. Sincerity is recessive but universal.</p>';
+ const cn=CANON[key]||(a!==b?RULE(a,b):'');if(cn)h+='<p class="verdict">'+cn+'</p>';
+ out.innerHTML=h;
+}
+pa.addEventListener('change',cross);pb.addEventListener('change',cross);
+document.getElementById('swap').addEventListener('click',()=>{const v=pa.value;pa.value=pb.value;pb.value=v;cross()});
+cross();
+
+/* Bloodlines */
+const BL=[
+ {n:'Kermit the Frog',sp:'Frog, swamp-born',on:['Starts life in a swamp, where The Muppet Movie (1979) finds him strumming a banjo.','Kermit\u2019s Swamp Years (2002) shows his tadpole-era childhood friends.','His nephew Robin debuted in The Frog Prince (1971) and joined him on The Muppet Show.'],rd:'Robin\u2019s matching green and calm temperament point to a strongly dominant green allele running through Kermit\u2019s sibling line. Robin is the only blood relative we see, so the frog line is a wide clutch we know through one nephew.',pc:'The Bilbo and Frodo setup: a famous uncle and the young relative who inherits the role.'},
+ {n:'Miss Piggy',sp:'Pig',on:['First seen in the 1974 Herb Alpert and the TJB special.','Her nephews Andy and Randy Pig appear in Muppets Tonight (1996).','No parents shown on screen.'],rd:'Andy and Randy share none of her poise, so her glamour looks like a fresh mutation, not an inherited trait. Piggy may be the line\u2019s first and only star.',pc:'Madonna energy: one name, no visible parents, endless reinvention.'},
+ {n:'Fozzie Bear',sp:'Bear',on:['His mother, Emily Bear, hosts the whole cast at her farmhouse in A Muppet Family Christmas (1987).'],rd:'Emily is warm, practical and not a stand-up. The pun gene (wocka wocka) seems to be Fozzie\u2019s own, or it skipped a generation we never meet.',pc:'Everybody Loves Raymond: the funny son whose mom is always in the house.'},
+ {n:'Gonzo the Great',sp:'Alien (formerly \u201ca Whatever\u201d)',on:['Listed as a Whatever for two decades.','Muppets from Space (1999) reveals he is an alien; his people come to take him home and he chooses to stay.','His partner is Camilla the Chicken.'],rd:'His love of stunts, cannons and chickens is now readable as off-world biology. Every Gonzo trait that looked random may be ordinary for his species.',pc:'Superman in reverse: Krypton comes back for Kal-El and he says no thanks.'},
+ {n:'Animal',sp:'Unknown',on:['Drummer of Dr. Teeth and the Electric Mayhem.','A baby version appears in Muppet Babies; no parents shown.'],rd:'With no known relatives, Animal reads as the wild type: the unbred original chaos allele the rest of the population descends from.',pc:'Often compared to The Who\u2019s Keith Moon.'},
+ {n:'Statler and Waldorf',sp:'Human-ish, unrelated',on:['Not related to each other.','Waldorf has a wife, Astoria, on The Muppet Show.'],rd:'Two unrelated hecklers with the same trait: convergent evolution of a balcony niche. Their names come from the Statler Hotel and the Waldorf-Astoria, so the Astoria marriage is a hotel merger.',pc:'Mystery Science Theater 3000, if the riffers lived in the theatre.'},
+ {n:'Big Bird',sp:'Giant canary-type bird',on:['Granny Bird appears as his grandmother.','His best friend Mr. Snuffleupagus has a little sister, Alice.'],rd:'Granny Bird is the only ancestor on record, so his 8-foot frame cannot be traced further. A gigantism allele carried by one branch is the simplest reading.',pc:'Andre the Giant, but six years old and yellow.'},
+ {n:'Elmo',sp:'Monster',on:['His parents, Louie and Mae, appear on Sesame Street.'],rd:'Two parents on screen gives Elmo the cleanest pedigree on the Street. His relentless sunniness looks inherited, with no grouch alleles in sight.',pc:'Talks about himself in the third person, like The Rock.'},
+ {n:'Cookie Monster',sp:'Monster',on:['Descends from a cookie-devouring snack-ad monster of 1966.','He once sang that his name was Sid before he became Cookie Monster.'],rd:'A rare case where the ancestor is on film: the hunger allele is traceable back to the 1966 ads, 60 years of fixed appetite.',pc:'Pac-Man: one goal, infinite appetite.'},
+ {n:'Oscar the Grouch',sp:'Grouch',on:['Grouches are a whole species with a homeland in The Adventures of Elmo in Grouchland (1999).','His girlfriend is Grundgetta.'],rd:'Grouchland is an isolated population where the grouch trait is fixed at 100%. Oscar on Sesame Street is a migrant carrying his homeland\u2019s genes.',pc:'A Wakanda for bad moods.'},
+ {n:'Count von Count',sp:'Vampire',on:['A vampire who counts everything, with a castle and bats.'],rd:'European folklore says vampires must count spilled seeds. Count carries that trait in its purest form: compulsive counting is his species\u2019 defining gene.',pc:'Bela Lugosi\u2019s Dracula, retrained as a maths teacher.'},
+ {n:'Bert and Ernie',sp:'Unrelated roommates',on:['Best friends and roommates, not brothers.'],rd:'No shared ancestry, yet perfectly paired traits: neat and messy. A textbook case of two lines co-adapting to a shared habitat.',pc:'The Odd Couple, on Sesame Street.'},
+ {n:'Gobo Fraggle',sp:'Fraggle',on:['His Uncle Traveling Matt explores the world of the \u201cSilly Creatures\u201d and mails him postcards.'],rd:'Gobo leads Fraggle expeditions and Matt explores Outer Space: the explorer allele clearly runs in the family.',pc:'Indiana Jones sending postcards home.'},
+ {n:'Junior Gorg',sp:'Gorg',on:['Son of Pa and Ma Gorg, who believe they rule the universe.'],rd:'Hereditary royalty with no kingdom: the crown passes by inheritance even though the claim came from nowhere.',pc:'A garden-sized Lannister dynasty.'},
+ {n:'Jen and Kira',sp:'Gelfling',on:['Jen was raised by the urRu (Mystics), Kira by Podlings, after their families were killed.','Female Gelflings have wings; Kira does, Jen does not.','Gelfling clans are matriarchal (Age of Resistance).'],rd:'Wings are sex-linked: inherited along the female line, which fits the matriarchal clans. Two orphans raised by other species are the bottleneck survivors of their whole people.',pc:'Harry Potter times two: orphans raised far from home, carrying a prophecy.'},
+ {n:'Skeksis and urRu',sp:'Split urSkeks',on:['Each urSkek split into one cruel Skeksis and one gentle urRu; when one dies, so does its twin.'],rd:'Not ancestry but division: one genome cut into two linked halves, each keeping half the traits. Their fates are tied tighter than any parent and child.',pc:'Dr Jekyll and Mr Hyde, as two separate bodies.'},
+ {n:'The Sinclairs',sp:'Mixed dinosaurs',on:['Earl is a Megalosaurus, Fran an Allosaurus.','Children: Robbie (Hypsilophodon), Charlene (Protoceratops), Baby (Megalosaurus).','Baby\u2019s catchphrase: \u201cNot the mama!\u201d'],rd:'Only Baby inherits a parent\u2019s species. The family is either the population\u2019s strongest evidence against Mendel, or proof that dinosaur genetics shuffle harder than a Jurassic Park lab.',pc:'The Flintstones as a family, with an ending that is an actual extinction event.'},
+ {n:'The Muppet Babies',sp:'Juvenile forms of the main cast \u00b7 Muppet Babies',on:['Born from Piggy\u2019s daydream of growing up with Kermit in The Muppets Take Manhattan (1984).','Ran as an animated series 1984\u20131991 and again 2018\u20132022.','Cared for by Nanny, seen only from the knees down in the original series.'],rd:'Babies and adults exist at the same time, so this is not a younger generation but a juvenile life stage running in parallel. Every adult trait is already fixed in the nursery: baby Gonzo is already weird, baby Animal already wild.',pc:'Rugrats, if Tommy grew up to run a theatre.'},
+ {n:'Skeeter',sp:'Scooter\u2019s twin \u00b7 Muppet Babies',on:['Scooter\u2019s twin sister, created for Muppet Babies (1984).','Never appears in the adult Muppet cast.'],rd:'A sister and brother from one birth are fraternal twins: one XX, one XY. Her line exists only in the juvenile stage, a branch the adult population quietly lost.',pc:'Chuck Cunningham from Happy Days: there in one era, gone from the next.'},
+ {n:'Summer Penguin',sp:'Penguin \u00b7 Muppet Babies (2018)',on:['A new penguin who joins the nursery in the 2018 reboot.'],rd:'Penguins were background chorus birds on The Muppet Show. Summer is the first of that lineage to step out of the crowd and into a lead role.',pc:'Jennifer Lopez going from In Living Color Fly Girl to headliner.'},
+ {n:'Nanny',sp:'Unknown, probably human \u00b7 Muppet Babies',on:['The nursery\u2019s caretaker, seen only from the knees down in the original series.'],rd:'The only phenotype on record is legs. Without a face or a family, her ancestry cannot be read at all: the population\u2019s purest unknown.',pc:'Charlie in Charlie\u2019s Angels: always in charge, never fully seen.'},
+ {n:'Jareth and the goblins',sp:'Goblins \u00b7 Labyrinth',on:['Jareth, the Goblin King, takes baby Toby and warns Sarah he will become a goblin forever if she fails.'],rd:'Goblinhood is acquired, not inherited. This is the only Henson population that grows by converting outsiders, so its gene pool is whatever babies the King collects.',pc:'The Borg: you will be assimilated.'},
+ {n:'Hoggle',sp:'Dwarf \u00b7 Labyrinth',on:['Gatekeeper who sprays fairies, hoards jewels and first betrays, then saves Sarah.'],rd:'No family shown. His hoarding instinct reads as inherited, his loyalty as learned: a clean case of nature versus nurture.',pc:'Gollum, if Gollum had picked friendship.'},
+ {n:'Ludo',sp:'Gentle beast \u00b7 Labyrinth',on:['Huge, horned and kind; his howl summons rocks.'],rd:'Rock-calling looks like a species trait, not a learned trick. A giant herbivore temperament with a geological superpower.',pc:'Chewbacca: huge, furry, loyal, and the best friend you could have in a fight.'},
+ {n:'Sir Didymus and Ambrosius',sp:'Canine knight and sheepdog steed \u00b7 Labyrinth',on:['A small fox-terrier knight who guards a bridge, riding Ambrosius, an Old English sheepdog he treats as a noble steed.'],rd:'A dog riding a dog: two canine lines in partnership, one carrying a strong chivalry gene and the other a strong urge to run away.',pc:'Don Quixote and Rocinante.'},
+ {n:'The Fireys',sp:'Fireys \u00b7 Labyrinth',on:['They pull off their own heads and limbs, swap them around, and try to take Sarah\u2019s head too.'],rd:'A detachable body plan, like the Anything Muppets: traits move sideways between individuals during a single party.',pc:'Mr. Potato Head, after one drink too many.'},
+ {n:'The Worm',sp:'Worm \u00b7 Labyrinth',on:['Greets Sarah with \u201c\u2019Allo\u201d and invites her in to meet the missus.'],rd:'The only married invertebrate in the Henson world, so the worm line is the Labyrinth\u2019s most securely continuing family.',pc:'The friendly neighbour who always asks you in for tea.'}
+];
+document.getElementById('lines').innerHTML=BL.map(b=>'<article><h3>'+b.n+'</h3><p class="sp">'+b.sp+'</p><span class="tag on">On screen</span><ul>'+b.on.map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="tag ex" style="margin-top:8px">Extrapolated</span><p class="rd">'+b.rd+'</p><p class="pc"><strong>Pop culture match:</strong> '+b.pc+'</p></article>').join('');
+addEventListener('claude:export',e=>e.detail.setRows('#lines',BL.map(b=>({Muppet:b.n,Species:b.sp,'On screen':b.on.join(' '),'Extrapolated':b.rd,'Pop culture match':b.pc}))));
+/* Future trend bars */
+const TB=[['Built around a real-world experience',70,'var(--pink)'],['Hand-and-rod mouth puppet',85,'var(--green)'],['Has a digital twin',45,'var(--orange)'],['Shared by several performers',40,'var(--yellow)'],['Full-body walkaround',15,'var(--grey)']];
+document.getElementById('trendbars').innerHTML=TB.map(([l,v,c])=>'<div class="bar"><span>'+l+'</span><div><i style="width:'+v+'%;background:'+c+'"></i></div><b>'+v+'%</b></div>').join('');
+
+/* Creator */
+const P=[
+ {k:'head',l:'Head plan',o:[['wide','Wide oval','The Muppet Show line, Kermit and Fozzie',{d:2}],['round','Round monster','Sesame monsters, Cookie and Elmo',{s:2}],['egg','Tall egg','Fraggle Rock',{h:2}],['beast','Beaky creature','Creature Shop, Skeksis and Labyrinth',{h:2}]]},
+ {k:'col',l:'Colour',sw:1,o:[['#3fae3a','Frog green','Kermit\u2019s founder pigment, 1955',{d:1}],['#2f6fd6','Monster blue','Cookie and Grover',{s:1}],['#d9342b','Elmo red','Elmo',{s:1}],['#f08a24','Fozzie orange','Fozzie and Gobo',{d:1,h:1}],['#f2c230','Big Bird yellow','Big Bird',{s:1}],['#f28cb8','Piggy pink','Miss Piggy',{d:1}],['#7d4cc2','Whatnot purple','Whatnots and Anything Muppets',{d:1,s:1}],['#22a69a','Boober teal','Fraggle Rock',{h:1}],['#8a5a3b','Hoggle brown','Labyrinth',{h:1}]]},
+ {k:'tex',l:'Covering',o:[['felt','Felt','The 1955 founder material',{d:1}],['fleece','Fleece','Muppet Show and Fraggle bodies',{d:1,h:1}],['shag','Shag fur','Sesame monsters and Animal',{s:2}],['feather','Feathers','Big Bird and Camilla',{s:1,d:1}],['scale','Scales','Dinosaurs and Skeksis',{h:1,d:1}]]},
+ {k:'eye',l:'Eyes',o:[['pong','Ping-pong halves','Kermit, 1955',{d:2}],['googly','Googly','Cookie Monster',{s:2}],['lid','Heavy lids','Statler, Waldorf, Bert',{d:1,s:1}],['oval','Big ovals','Fraggles',{h:2}],['real','Realistic','Gelflings and the Creature Shop',{h:2}]]},
+ {k:'nose',l:'Nose',o:[['none','None','Kermit and Cookie',{d:1,s:1}],['ball','Ball nose','Elmo and Grover',{s:2}],['snout','Snout','Miss Piggy',{d:2}],['beak','Beak','Big Bird and the Skeksis',{s:1,h:1}],['honk','Honker','Gonzo',{d:2}]]},
+ {k:'mouth',l:'Mouth',o:[['frog','Wide hinge','The original Henson mouth puppet',{d:2}],['open','Big round gulp','Cookie Monster',{s:2}],['smile','Soft smile','Fraggles and Bear in the Big Blue House',{h:1,d:1}],['fang','Snaggle teeth','Fizzgig and the goblins',{h:2}]]},
+ {k:'top',l:'Topper',o:[['none','Nothing','Kermit (collar sold separately)',{d:1}],['ant','Antennae','Space aliens and Whatnots',{d:1,s:1}],['horn','Horns','Ludo, Aughra and Sweetums',{h:2}],['yarn','Yarn hair','Red Fraggle and Animal',{h:1,d:1}],['crest','Feather crest','Big Bird and Sam Eagle',{s:1,d:1}]]},
+ {k:'body',l:'Body plan',o:[['hand','Hand and rod','The classic Muppet build',{d:1,s:1}],['live','Live hands','Swedish Chef, Animal\u2019s drumming',{d:2}],['walk','Full-body walkaround','Big Bird, Sweetums, Ludo',{s:1,h:1}],['anim','Animatronic','Dinosaurs and the Creature Shop',{h:2}]]},
+ {k:'temp',l:'Temperament',o:[['chaos','Chaos','Animal',{d:2}],['diva','Diva','Miss Piggy',{d:2}],['puns','Puns','Fozzie',{d:2}],['hunger','Hunger','Cookie Monster',{s:2}],['sunshine','Sunshine','Elmo',{s:2}],['grouch','Grouch','Oscar',{s:2}],['curiosity','Curiosity','Gobo Fraggle',{h:2}],['scheming','Scheming','The Skeksis',{h:2}],['sincerity','Sincerity','Every Muppet, quietly',{d:1,s:1,h:1}]]}
+];
+const FOUND={Kermit:{head:'wide',col:'#3fae3a',tex:'felt',eye:'pong',nose:'none',mouth:'frog',top:'none',body:'hand',temp:'sincerity'},Cookie:{head:'round',col:'#2f6fd6',tex:'shag',eye:'googly',nose:'none',mouth:'open',top:'none',body:'hand',temp:'hunger'},Gobo:{head:'egg',col:'#f08a24',tex:'fleece',eye:'oval',nose:'ball',mouth:'smile',top:'yarn',body:'hand',temp:'curiosity'},Skeksis:{head:'beast',col:'#8a5a3b',tex:'scale',eye:'real',nose:'beak',mouth:'fang',top:'crest',body:'anim',temp:'scheming'}};
+const POOLS=[['d','Disney Muppets','var(--disney)'],['s','Sesame Workshop','var(--yellow)'],['h','Henson Company','var(--orange)']];
+let st=Object.assign({},FOUND.Kermit),hist=[],PA=Object.assign({},FOUND.Kermit),PB=Object.assign({},FOUND.Cookie),KID=null,KINH=null;
+const ctl=document.getElementById('ctl'),pup=document.getElementById('pup'),ro2=document.getElementById('readout');
+ctl.innerHTML='<fieldset><legend>Start from a founder</legend><div class="chips">'+Object.keys(FOUND).map(f=>'<button type="button" data-f="'+f+'">'+f+'</button>').join('')+'</div></fieldset>'+P.map(g=>'<fieldset><legend>'+g.l+'</legend><div class="chips">'+g.o.map(o=>g.sw?'<button type="button" class="sw" data-k="'+g.k+'" data-v="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="background:'+o[0]+'"></button>':'<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></fieldset>').join('');
+const opt=(k,v)=>P.find(g=>g.k===k).o.find(o=>o[0]===v);
+function shade(h,f){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(x*f))));return 'rgb('+c.join(',')+')'}
+function texDef(t,c){const d=shade(c,.78),l=shade(c,1.18);
+ if(t==='felt')return '<pattern id="tx" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="'+c+'"/><circle cx="2" cy="3" r=".6" fill="'+d+'"/><circle cx="6" cy="6" r=".5" fill="'+l+'"/></pattern>';
+ if(t==='fleece')return '<pattern id="tx" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="'+c+'"/><circle cx="3" cy="3" r="2" fill="'+l+'" opacity=".5"/><circle cx="8" cy="8" r="2" fill="'+d+'" opacity=".4"/></pattern>';
+ if(t==='shag')return '<pattern id="tx" width="8" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="12" fill="'+c+'"/><path d="M1 0l2 12M5 0l-1 12" stroke="'+d+'" stroke-width="1.4"/><path d="M3 0l2 12" stroke="'+l+'" stroke-width="1"/></pattern>';
+ if(t==='feather')return '<pattern id="tx" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="'+c+'"/><path d="M0 10q7-12 14 0" fill="none" stroke="'+d+'" stroke-width="1.4"/></pattern>';
+ return '<pattern id="tx" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="'+c+'"/><path d="M0 6l6-6 6 6-6 6z" fill="none" stroke="'+d+'" stroke-width="1.2"/></pattern>';}
+function art(st,id){
+ const c=st.col,d=shade(c,.72),D='#2b1a1a';let s='<defs>'+texDef(st.tex,c)+'</defs>';
+ s+='<ellipse cx="150" cy="318" rx="90" ry="9" fill="#000" opacity=".15"/>';
+ // body
+ if(st.body==='walk')s+='<path d="M80 205q70-25 140 0l18 95h-176z" fill="url(#tx)"/><rect x="100" y="296" width="30" height="18" rx="8" fill="'+d+'"/><rect x="170" y="296" width="30" height="18" rx="8" fill="'+d+'"/>';
+ else s+='<path d="M100 205q50-18 100 0l12 105h-124z" fill="url(#tx)"/>';
+ if(st.body==='anim')s+='<path d="M110 240h80M114 270h72" stroke="'+d+'" stroke-width="3" stroke-dasharray="6 5"/><circle cx="150" cy="255" r="5" fill="'+d+'"/>';
+ if(st.body==='hand'||st.body==='walk'){s+='<path d="M102 215q-30 40-22 80" stroke="url(#tx)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M198 215q30 40 22 80" stroke="url(#tx)" stroke-width="14" fill="none" stroke-linecap="round"/>';if(st.body==='hand')s+='<path d="M80 295l-8 30M220 295l8 30" stroke="#555" stroke-width="2.5"/>'}
+ if(st.body==='live')s+='<path d="M102 215q-36 30-30 70" stroke="url(#tx)" stroke-width="16" fill="none"/><path d="M198 215q36 30 30 70" stroke="url(#tx)" stroke-width="16" fill="none"/><circle cx="72" cy="288" r="11" fill="#e9b48c"/><circle cx="228" cy="288" r="11" fill="#e9b48c"/>';
+ if(st.temp==='sincerity'&&st.head==='wide'&&st.col==='#3fae3a')s+='<path d="M105 200l15 14 15-14 15 14 15-14 15 14 15-14" fill="'+d+'"/>';
+ // topper behind head
+ if(st.top==='ant')s+='<path d="M125 70q-10-40-25-50M175 70q10-40 25-50" stroke="'+d+'" stroke-width="4" fill="none"/><circle cx="100" cy="20" r="8" fill="var(--pink)"/><circle cx="200" cy="20" r="8" fill="var(--pink)"/>';
+ if(st.top==='horn')s+='<path d="M95 80q-30-30-15-65q10 30 35 45z" fill="#e8dcc0"/><path d="M205 80q30-30 15-65q-10 30-35 45z" fill="#e8dcc0"/>';
+ // head
+ const H={wide:'<ellipse cx="150" cy="135" rx="88" ry="62" fill="url(#tx)"/>',round:'<circle cx="150" cy="130" r="78" fill="url(#tx)"/>',egg:'<path d="M150 40c55 0 75 60 75 100s-30 70-75 70-75-30-75-70 20-100 75-100z" fill="url(#tx)"/>',beast:'<path d="M150 55c50 0 85 35 80 80-4 40-40 70-80 70s-76-30-80-70c-5-45 30-80 80-80z" fill="url(#tx)"/>'};
+ s+=H[st.head];
+ if(st.top==='yarn')s+=Array.from({length:14},(_,i)=>{const x=95+i*8;return '<path d="M'+x+' 78q'+((i%2?-1:1)*10)+' -40 '+((i%3)-1)*8+' -58" stroke="#d9342b" stroke-width="5" fill="none" stroke-linecap="round"/>'}).join('');
+ if(st.top==='crest')s+='<path d="M130 70q-5-45 20-55q-5 25 10 40q5-30 25-35q-10 25-5 50z" fill="'+shade(c,1.25)+'"/>';
+ // mouth
+ if(st.mouth==='frog')s+='<path d="M70 150q80 55 160 0q-80 30-160 0z" fill="'+D+'"/><path d="M70 150q80 30 160 0" stroke="'+d+'" stroke-width="3" fill="none"/>';
+ if(st.mouth==='open')s+='<ellipse cx="150" cy="165" rx="42" ry="30" fill="'+D+'"/><ellipse cx="150" cy="182" rx="24" ry="9" fill="#d0567a"/>';
+ if(st.mouth==='smile')s+='<path d="M115 165q35 25 70 0" stroke="'+D+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+ if(st.mouth==='fang')s+='<path d="M100 165q50 30 100 0q-50 14-100 0z" fill="'+D+'"/><path d="M118 168l6 14 6-12M170 168l6 14 6-14" fill="#fff"/>';
+ // eyes
+ const E={pong:'<circle cx="122" cy="92" r="20" fill="#fff"/><circle cx="178" cy="92" r="20" fill="#fff"/><path d="M110 94h18M166 94h18" stroke="#111" stroke-width="5" stroke-linecap="round"/>',
+  googly:'<circle cx="122" cy="82" r="22" fill="#fff" stroke="#ddd"/><circle cx="178" cy="78" r="22" fill="#fff" stroke="#ddd"/><circle cx="128" cy="90" r="9" fill="#111"/><circle cx="170" cy="72" r="9" fill="#111"/>',
+  lid:'<circle cx="125" cy="100" r="16" fill="#fff"/><circle cx="175" cy="100" r="16" fill="#fff"/><circle cx="125" cy="104" r="6" fill="#111"/><circle cx="175" cy="104" r="6" fill="#111"/><path d="M108 100a17 17 0 0 1 34 0zM158 100a17 17 0 0 1 34 0z" fill="'+d+'"/>',
+  oval:'<ellipse cx="126" cy="98" rx="14" ry="22" fill="#fff"/><ellipse cx="174" cy="98" rx="14" ry="22" fill="#fff"/><circle cx="128" cy="104" r="7" fill="#111"/><circle cx="172" cy="104" r="7" fill="#111"/>',
+  real:'<path d="M108 102q16-16 34 0q-18 12-34 0zM158 102q18-16 34 0q-16 12-34 0z" fill="#f3ead6"/><circle cx="125" cy="102" r="6" fill="#6b4a1e"/><circle cx="175" cy="102" r="6" fill="#6b4a1e"/>'};
+ s+=E[st.eye];
+ // nose
+ if(st.nose==='ball')s+='<circle cx="150" cy="128" r="13" fill="'+(st.col==='#f08a24'?'#d9342b':'#f08a24')+'"/>';
+ if(st.nose==='snout')s+='<ellipse cx="150" cy="130" rx="20" ry="13" fill="'+shade(c,1.15)+'" stroke="'+d+'" stroke-width="2"/><circle cx="143" cy="130" r="3.5" fill="'+d+'"/><circle cx="157" cy="130" r="3.5" fill="'+d+'"/>';
+ if(st.nose==='beak')s+='<path d="M132 118h36l-18 34z" fill="#f2a23a" stroke="#c97b17" stroke-width="2"/>';
+ if(st.nose==='honk')s+='<path d="M140 112q40 0 34 40q-4 18-14 10q4-20-22-34z" fill="'+shade(c,1.1)+'" stroke="'+d+'" stroke-width="2"/>';
+ return s.replaceAll('id="tx"','id="'+id+'"').replaceAll('url(#tx)','url(#'+id+')');
+}
+function draw2(){pup.innerHTML=art(st,'tx')}
+const SYL={wide:['Ker','Foz','Wal','Bun'],round:['Gro','Mun','Bo','Zo'],egg:['Wem','Mok','Glo','Fip'],beast:['Skek','Ug','Hog','Var']};
+const END={chaos:'bash',diva:'ette',puns:'zie',hunger:'monch',sunshine:'mo',grouch:'grum',curiosity:'bo',scheming:'sil',sincerity:'mit'};
+function nameIt(){const a=SYL[st.head],i=(st.col.charCodeAt(2)+st.eye.length+st.nose.length)%a.length;return a[i]+END[st.temp]}
+function fit(){const t={d:0,s:0,h:0};P.forEach(g=>{const w=opt(g.k,st[g.k])[3];for(const k in w)t[k]+=w[k]});const sum=t.d+t.s+t.h||1;return POOLS.map(([k,n,c])=>[n,Math.round(t[k]/sum*100),c])}
+function render(){
+ ctl.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+ draw2();
+ document.getElementById('cname').textContent=nameIt();
+ const f=fit(),best=f.slice().sort((a,b)=>b[1]-a[1])[0];
+ const notes={d:'Wide-mouthed variety genes: built for backstage chaos and a theatre balcony.',s:'Round, readable, kid-sized: built to teach one big idea per episode.',h:'Fantasy-world genes: built for an ecosystem, a quest or a live tour.'};
+ const bk=POOLS.find(p=>p[1]===best[0])[0];
+ ro2.innerHTML='<div><h3>Genome</h3><ul>'+P.map(g=>{const o=opt(g.k,st[g.k]);return '<li><strong>'+g.l+':</strong> '+o[1]+' <span class="cap">from '+o[2]+'</span></li>'}).join('')+'</ul></div><div><h3>Habitat fit</h3><p>Most likely adopted by <strong>'+best[0]+'</strong>. '+notes[bk]+'</p><div class="fit">'+f.map(([n,v,c])=>'<div><span>'+n+'</span><span class="t"><i style="width:'+v+'%;background:'+c+'"></i></span><b>'+v+'%</b></div>').join('')+'</div><p class="cap" style="margin-top:10px">'+(st.temp==='sincerity'?'Carries the sincerity allele in expressed form: very rare, very Kermit.':'Carries a hidden sincerity allele, like every Muppet.')+(st.body==='anim'?' Animatronic bodies are expensive to keep alive, so fitness on a tight budget is low.':'')+'</p></div>';
+ snap();
+}
+function set(k,v){hist.push(Object.assign({},st));if(hist.length>40)hist.shift();st[k]=v;render()}
+ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){hist.push(Object.assign({},st));st=Object.assign({},FOUND[b.dataset.f]);render()}else if(b.dataset.k)set(b.dataset.k,b.dataset.v)});
+document.getElementById('mut').addEventListener('click',()=>{hist.push(Object.assign({},st));P.forEach(g=>{if(Math.random()<.6){const o=g.o[Math.floor(Math.random()*g.o.length)];st[g.k]=o[0]}});render()});
+document.getElementById('undo').addEventListener('click',()=>{if(hist.length){st=hist.pop();render()}});
+document.getElementById('copy').addEventListener('click',async()=>{const txt=nameIt()+'\n'+P.map(g=>{const o=opt(g.k,st[g.k]);return g.l+': '+o[1]+' (from '+o[2]+')'}).join('\n');const m=document.getElementById('copied');try{await navigator.clipboard.writeText(txt);m.textContent='Card copied.'}catch(err){m.textContent='Copy was blocked here; select the genome list instead.'}});
+
+const nm2=x=>{const a=SYL[x.head],i=(x.col.charCodeAt(2)+x.eye.length+x.nose.length)%a.length;return a[i]+END[x.temp]};
+const DOMT=['chaos','hunger','scheming','grouch','diva','puns','curiosity','sunshine','sincerity'];
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({st,hist,pa:pa.value,pb:pb.value,PA,PB,KID,KINH}));
+function breed(){
+ const k={},inh={};
+ P.forEach(g=>{
+  if(g.k==='temp'){
+   const ga=Math.random()<.5?PA.temp:'sincerity',gb=Math.random()<.5?PB.temp:'sincerity';
+   k.temp=DOMT.indexOf(ga)<=DOMT.indexOf(gb)?ga:gb;inh.temp='A gave '+ga+', B gave '+gb;return}
+  if(Math.random()<.08){const o=g.o[Math.floor(Math.random()*g.o.length)];k[g.k]=o[0];inh[g.k]='Mutation';return}
+  const fromA=Math.random()<.5;k[g.k]=(fromA?PA:PB)[g.k];inh[g.k]=PA[g.k]===PB[g.k]?'Both parents':(fromA?'Parent A':'Parent B')});
+ KID=k;KINH=inh;showPen();snap()}
+function showPen(){
+ const card=(x,lab,id,cls)=>'<div class="'+(cls||'')+'"><svg viewBox="0 0 300 330" role="img" aria-label="'+lab+'">'+art(x,id)+'</svg><b>'+nm2(x)+'</b><small>'+lab+'</small></div>';
+ document.getElementById('pen').innerHTML=card(PA,'Parent A','txa')+card(PB,'Parent B','txb')+(KID?card(KID,'Child','txk','kid'):'<div><small>Breed to see the child</small></div>');
+ const t=document.getElementById('inh');
+ t.innerHTML=KID?'<tr><th>Trait</th><th>Parent A</th><th>Parent B</th><th>Child</th><th>Came from</th></tr>'+P.map(g=>{const src=KINH[g.k];return '<tr><td>'+g.l+'</td><td>'+opt(g.k,PA[g.k])[1]+'</td><td>'+opt(g.k,PB[g.k])[1]+'</td><td>'+opt(g.k,KID[g.k])[1]+'</td><td class="src'+(src==='Mutation'?' mu':'')+'">'+src+'</td></tr>'}).join(''):'';
+ const hd=['Trait','Parent A','Parent B','Child','Came from'];t.querySelectorAll('td').forEach(c=>c.dataset.l=hd[c.cellIndex]);
+}
+document.getElementById('setA').addEventListener('click',()=>{PA=Object.assign({},st);showPen();snap()});
+document.getElementById('setB').addEventListener('click',()=>{PB=Object.assign({},st);showPen();snap()});
+document.getElementById('breed').addEventListener('click',breed);
+document.getElementById('keep').addEventListener('click',()=>{if(!KID)return;hist.push(Object.assign({},st));st=Object.assign({},KID);render();document.getElementById('creator').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+const boot=d=>{if(d&&d.st)st=Object.assign(st,d.st);if(d&&d.hist)hist=d.hist;if(d&&d.pa){pa.value=d.pa;pb.value=d.pb;cross()}if(d&&d.PA){PA=d.PA;PB=d.PB;KID=d.KID;KINH=d.KINH}render();if(KID)showPen();else breed()};
+[pa,pb].forEach(x=>x.addEventListener('change',()=>snap()));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+/* Census bars */
+const B=[['Characters, 2006',1766,'var(--green)'],['Characters, 2011',2593,'var(--green)'],['Articles, July 2025',50000,'var(--pink)'],['All pages, 2026',51671,'var(--pink)']];
+const maxC=2593,maxA=51671;
+document.getElementById('bars').innerHTML=B.map(([l,v,c],i)=>'<div class="bar"><span>'+l+'</span><div><i style="width:'+(v/(i<2?maxC:maxA)*100)+'%;background:'+c+'"></i></div><b>'+v.toLocaleString('en-US')+'</b></div>').join('');
+}
+</script>
+</body>
+</html>
