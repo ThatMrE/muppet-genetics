@@ -1,0 +1,10 @@
+# Netlify reads this file from the repo root (no base directory is set in the UI).
+# Publish only the 3D creator, so it is served at the site root.
+[build]
+  publish = "felt-genome-lab"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
