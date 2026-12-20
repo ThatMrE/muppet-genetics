@@ -144,6 +144,12 @@ select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;min-height:44px;
 select:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 button{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--pink);color:#fff;cursor:pointer}
 .out{background:var(--panel);border-radius:16px;padding:18px 20px}
+.roll{margin-top:14px;border:2px dashed var(--pink)}
+.kidb{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.sm{margin-top:12px;font-size:14px;min-height:44px;padding:8px 14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.mu{color:var(--pink);font-weight:800}
 .baby{font:600 clamp(26px,4vw,36px)/1.1 Fredoka,sans-serif;color:var(--pink);margin-bottom:6px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
@@ -283,14 +289,15 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" id="lab">
  <div class="wrap">
   <h2>Cross lab</h2>
-  <p>Pick two creatures from any lineage, now including Fraggle Rock and The Dark Crystal. Each parent carries its signature temperament plus Henson's recessive allele, <strong>sincerity</strong>, which every Muppet seems to carry. The Punnett square does the rest. Predictions are extrapolated; a canon note appears when the pairing exists on screen.</p>
+  <p>Pick two creatures from any lineage, now including Fraggle Rock and The Dark Crystal. Each parent carries its signature temperament plus Henson's recessive allele, <strong>sincerity</strong>, which every Muppet seems to carry. The Punnett square does the rest. Predictions are extrapolated; a canon note appears when the pairing exists on screen. Press <strong>Breed</strong> to roll an actual child, keep it, and cross it again. Kept children carry real genotypes, so a hidden sincerity allele can ride along quietly and resurface generations later.</p>
   <div class="lab">
    <form id="labform">
     <label for="pa">Parent A</label><select id="pa"></select>
     <label for="pb">Parent B</label><select id="pb"></select>
-    <button type="button" id="swap">Swap parents</button>
+    <div class="kidb"><button type="button" id="breed2">Breed</button><button type="button" class="ghost" id="swap">Swap parents</button></div>
+    <button type="button" class="ghost sm" id="clearlit">Clear litter</button>
    </form>
-   <div class="out" id="out" aria-live="polite"></div>
+   <div><div class="out" id="out"></div><div class="out roll" id="roll" aria-live="polite"></div></div>
   </div>
  </div>
 </section>
@@ -537,30 +544,76 @@ const RULE=(a,b)=>{const s=[a.sp,b.sp];
  if(s.includes('sentient compost')&&s.includes('Fraggle'))return 'Canon: Marjory is the Fraggles\' oracle, consulted with her rat attendants Philo and Gunge.';
  if(s.includes('Skeksis')&&s.includes('Gelfling'))return 'Canon: the Skeksis hunted the Gelflings almost to extinction. This cross would not survive the first scene.';
  return '';};
-const pa=document.getElementById('pa'),pb=document.getElementById('pb'),out=document.getElementById('out');
+const pa=document.getElementById('pa'),pb=document.getElementById('pb'),out=document.getElementById('out'),roll=document.getElementById('roll');
 const grp=[...new Set(C.map(c=>c.g))];
-const opts=grp.map(g=>'<optgroup label="'+g+'">'+C.map((c,i)=>c.g===g?'<option value="'+i+'">'+c.n+'</option>':'').join('')+'</optgroup>').join('');
-pa.innerHTML=opts;pb.innerHTML=opts;pa.value='0';pb.value='1';
+/* Litter: children you bred and kept. Each carries a real genotype, so grandchildren can show recessives. */
+let LIT=[],KID2=null,NXT=0;
+const LS='mg-cross-litter';
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&Array.isArray(s.LIT)){LIT=s.LIT;NXT=s.NXT||LIT.length;KID2=s.KID2||null}}catch(e){}
+const who=v=>{if(String(v).startsWith('k'))return LIT.find(k=>k.id===v)||null;const c=C[+v];return c?Object.assign({},c,{id:String(v),gt:[c.t,'sincerity'],gen:0}):null};
+function opts(){
+ const keep=[pa.value,pb.value];
+ const h=grp.map(g=>'<optgroup label="'+g+'">'+C.map((c,i)=>c.g===g?'<option value="'+i+'">'+c.n+'</option>':'').join('')+'</optgroup>').join('')+
+  (LIT.length?'<optgroup label="Your litter">'+LIT.map(k=>'<option value="'+k.id+'">'+esc(k.n)+' (F'+k.gen+')</option>').join('')+'</optgroup>':'');
+ pa.innerHTML=h;pb.innerHTML=h;
+ [pa,pb].forEach((s,i)=>{s.value=keep[i];if(s.selectedIndex<0)s.value=i?'1':'0'});
+}
+opts();pa.value='0';pb.value='1';
 const dom=(a,b)=>T.indexOf(a)<=T.indexOf(b)?a:b;
 const ph=(x,y)=>x==='sincerity'&&y==='sincerity'?'sincerity':dom(x==='sincerity'?y:x,y==='sincerity'?x:y);
 function name(a,b){const A=(a.nm||a.n).split(' ')[0],B=(b.nm||b.n).split(' ').pop();return A.slice(0,Math.ceil(A.length/2))+B.slice(Math.floor(B.length/2)).toLowerCase()}
+const ROM=['','',' II',' III',' IV',' V',' VI',' VII',' VIII',' IX',' X'];
+function uniq(n){const c=LIT.filter(k=>k.base===n).length+1;return c<2?n:n+(ROM[c]||' '+c)}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({LIT,NXT,KID2,pa:pa.value,pb:pb.value}))}catch(e){}};
 function cross(){
- const a=C[+pa.value],b=C[+pb.value];
- const ga=[a.t,'sincerity'],gb=[b.t,'sincerity'];
+ const a=who(pa.value),b=who(pb.value);
+ const ga=a.gt,gb=b.gt;
  const cells=[];ga.forEach(x=>gb.forEach(y=>cells.push(ph(x,y))));
  const tally={};cells.forEach(c=>tally[c]=(tally[c]||0)+25);
  const key=[a.n,b.n].sort().join('|');
  let h='';
- if(a===b)h+='<div class="baby">Clone: '+a.n+' II</div><p>Self-crossing produces a recast, not a child. See the performer germline above.</p>';
- else{const an=w=>(/^[aeiou]/i.test(w)?'An ':'A ')+w;h+='<div class="baby">'+name(a,b)+'</div><p>'+(a.sp===b.sp?an('purebred '+a.sp):an(a.sp+' \u00d7 '+b.sp+' hybrid'))+' in '+a.cov+', with '+b.cov+' patches.</p>'}
- h+='<table class="pun"><tr><th></th><th>'+b.t+'</th><th>sincerity</th></tr>'+ga.map((x,i)=>'<tr><th>'+x+'</th>'+gb.map((y,j)=>'<td>'+cells[i*2+j]+'</td>').join('')+'</tr>').join('')+'</table>';
+ if(a.id===b.id)h+='<div class="baby">Clone: '+esc(a.n)+' II</div><p>Self-crossing produces a recast, not a child. See the performer germline above.</p>';
+ else{const an=w=>(/^[aeiou]/i.test(w)?'An ':'A ')+w,mix=a.sp==='hybrid'||b.sp==='hybrid';h+='<div class="baby">'+esc(name(a,b))+'</div><p>'+(mix?'A mixed-lineage hybrid':a.sp===b.sp?an('purebred '+a.sp):an(a.sp+' \u00d7 '+b.sp+' hybrid'))+' in '+a.cov+(a.cov===b.cov?'':', with '+b.cov+' patches')+'.</p>'}
+ const gl=(x,g)=>esc(x.n)+(x.gen?' (F'+x.gen+')':'')+' carries <strong>'+g[0]+'</strong> / <strong>'+g[1]+'</strong>';
+ h+='<p class="cap">'+gl(a,ga)+'. '+gl(b,gb)+'.</p>';
+ h+='<table class="pun"><tr><th></th>'+gb.map(y=>'<th>'+y+'</th>').join('')+'</tr>'+ga.map((x,i)=>'<tr><th>'+x+'</th>'+gb.map((y,j)=>'<td>'+cells[i*2+j]+'</td>').join('')+'</tr>').join('')+'</table>';
  h+='<p><strong>Temperament odds:</strong> '+Object.entries(tally).map(([k,v])=>k+' '+v+'%').join(', ')+'.</p>';
  h+='<p class="cap">Dominance order (most to least): '+T.join(' \u203a ')+'. Sincerity is recessive but universal.</p>';
- const cn=CANON[key]||(a!==b?RULE(a,b):'');if(cn)h+='<p class="verdict">'+cn+'</p>';
+ const cn=a.gen||b.gen?'':(CANON[key]||(a.id!==b.id?RULE(a,b):''));if(cn)h+='<p class="verdict">'+cn+'</p>';
  out.innerHTML=h;
+ document.getElementById('breed2').disabled=a.id===b.id;
+ showKid();save();
 }
+function breed2(){
+ const a=who(pa.value),b=who(pb.value);if(!a||!b||a.id===b.id)return;
+ let ia=Math.random()<.5?0:1,ib=Math.random()<.5?0:1,x=a.gt[ia],y=b.gt[ib],mu='';
+ if(Math.random()<.06){const m=T[Math.floor(Math.random()*T.length)];if(Math.random()<.5){mu='A\u2019s '+x+' mutated into '+m;x=m}else{mu='B\u2019s '+y+' mutated into '+m;y=m}}
+ const base=name(a,b),hy=a.sp===b.sp;
+ KID2={base,nm:base,n:uniq(base),sp:hy?a.sp:'hybrid',cov:(Math.random()<.5?a:b).cov,gt:[x,y],t:ph(x,y),gen:Math.max(a.gen,b.gen)+1,par:[a.n,b.n],from:[x,y],mu,kept:false};
+ showKid();save();
+}
+function showKid(){
+ const k=KID2,a=who(pa.value),b=who(pb.value);
+ if(!k||!a||!b||k.par[0]!==a.n||k.par[1]!==b.n){roll.innerHTML='<p class="cap">Press Breed to roll one child from this square. Keep it and it joins the parent lists, so you can cross it again.</p>';return}
+ const sec=k.t==='sincerity'?'<p class="verdict">Pure sincerity: both recessive copies met, so Henson\u2019s hidden allele finally shows.</p>':'';
+ roll.innerHTML='<div class="kidc"><div class="baby">'+esc(k.n)+'</div><p>Generation F'+k.gen+', child of '+esc(k.par[0])+' and '+esc(k.par[1])+'. '+(k.sp==='hybrid'?'A hybrid':'A purebred '+esc(k.sp))+' in '+esc(k.cov)+'.</p>'+
+  '<p><strong>Temperament:</strong> '+k.t+' <span class="cap">(genotype '+k.gt[0]+' / '+k.gt[1]+')</span></p>'+
+  '<p class="cap">A passed down '+k.from[0]+', B passed down '+k.from[1]+'.'+(k.mu?' <span class="mu">Mutation: '+k.mu+'.</span>':'')+'</p>'+sec+
+  '<div class="kidb"><button type="button" data-keep="a">Keep as parent A</button><button type="button" data-keep="b">Keep as parent B</button><button type="button" class="ghost" id="reroll">Roll a sibling</button></div></div>';
+}
+roll.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='reroll'){breed2();return}
+ const s=t.dataset.keep;if(!s||!KID2)return;
+ if(!KID2.kept){KID2.id='k'+(NXT++);KID2.kept=true;LIT.push(KID2);if(LIT.length>12){const busy=[pa.value,pb.value];const i=LIT.findIndex(k=>!busy.includes(k.id)&&k!==KID2);if(i>=0)LIT.splice(i,1)}opts()}
+ (s==='a'?pa:pb).value=KID2.id;KID2=null;cross();snap?.();
+ document.getElementById('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+document.getElementById('breed2').addEventListener('click',breed2);
+document.getElementById('clearlit').addEventListener('click',()=>{LIT=[];KID2=null;opts();cross();snap?.()});
 pa.addEventListener('change',cross);pb.addEventListener('change',cross);
-document.getElementById('swap').addEventListener('click',()=>{const v=pa.value;pa.value=pb.value;pb.value=v;cross()});
+document.getElementById('swap').addEventListener('click',()=>{const v=pa.value;pa.value=pb.value;pb.value=v;KID2=null;cross()});
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.pa){pa.value=s.pa;pb.value=s.pb;if(pa.selectedIndex<0)pa.value='0';if(pb.selectedIndex<0)pb.value='1'}}catch(e){}
 cross();
 
 /* Bloodlines */
@@ -684,7 +737,7 @@ document.getElementById('copy').addEventListener('click',async()=>{const txt=nam
 
 const nm2=x=>{const a=SYL[x.head],i=(x.col.charCodeAt(2)+x.eye.length+x.nose.length)%a.length;return a[i]+END[x.temp]};
 const DOMT=['chaos','hunger','scheming','grouch','diva','puns','curiosity','sunshine','sincerity'];
-const snap=()=>window.claude?.hot?.snapshot?.(()=>({st,hist,pa:pa.value,pb:pb.value,PA,PB,KID,KINH}));
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({st,hist,pa:pa.value,pb:pb.value,PA,PB,KID,KINH,LIT,KID2,NXT}));
 function breed(){
  const k={},inh={};
  P.forEach(g=>{
@@ -705,8 +758,9 @@ document.getElementById('setA').addEventListener('click',()=>{PA=Object.assign({
 document.getElementById('setB').addEventListener('click',()=>{PB=Object.assign({},st);showPen();snap()});
 document.getElementById('breed').addEventListener('click',breed);
 document.getElementById('keep').addEventListener('click',()=>{if(!KID)return;hist.push(Object.assign({},st));st=Object.assign({},KID);render();document.getElementById('creator').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-const boot=d=>{if(d&&d.st)st=Object.assign(st,d.st);if(d&&d.hist)hist=d.hist;if(d&&d.pa){pa.value=d.pa;pb.value=d.pb;cross()}if(d&&d.PA){PA=d.PA;PB=d.PB;KID=d.KID;KINH=d.KINH}render();if(KID)showPen();else breed()};
+const boot=d=>{if(d&&d.st)st=Object.assign(st,d.st);if(d&&d.hist)hist=d.hist;if(d&&d.LIT){LIT=d.LIT;KID2=d.KID2||null;NXT=d.NXT||LIT.length;opts()}if(d&&d.pa){pa.value=d.pa;pb.value=d.pb;cross()}if(d&&d.PA){PA=d.PA;PB=d.PB;KID=d.KID;KINH=d.KINH}render();if(KID)showPen();else breed()};
 [pa,pb].forEach(x=>x.addEventListener('change',()=>snap()));
+['breed2','roll'].forEach(i=>document.getElementById(i).addEventListener('click',()=>snap()));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 /* Census bars */
