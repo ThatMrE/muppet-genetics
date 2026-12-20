@@ -8,10 +8,11 @@ Everything lives in `site/` and is live at https://muppet-genetics.netlify.app:
 
 | Page | Path | What it is |
 | --- | --- | --- |
-| **3D lab** | `site/index.html` → `/` | Muppet Genomics Lab, a 3D creature creator built with Three.js, with a genetic profile and a breeding pen. |
-| **Field guide** | `site/field-guide/index.html` → `/field-guide/` | One-page guide: phylogeny tree, how heredity works, founders, performer germlines, 27 bloodline cards (Muppet Show, Sesame Street, Fraggle Rock, Dark Crystal, Labyrinth, Muppet Babies), couplings, a Kermit × Miss Piggy XY cross, a cross lab, evolution forecasts, a 2D creature creator with breeding, a 2026 census, and a quiz. |
+| **Home** | `site/index.html` → `/` | Landing page linking the lab and the field guide. It also forwards old `/#g=…` share links to the lab. |
+| **3D lab** | `site/lab/index.html` → `/lab/` | Muppet Genomics Lab, a 3D creature creator built with Three.js, with a genetic profile and a breeding pen. |
+| **Field guide** | `site/field-guide/index.html` → `/field-guide/` | One-page guide: phylogeny tree, how heredity works, founders, performer germlines, 27 bloodline cards (Muppet Show, Sesame Street, Fraggle Rock, Dark Crystal, Labyrinth, Muppet Babies), couplings, a Kermit × Miss Piggy XY cross, a cross lab, evolution forecasts, a 2D creator with breeding, a 2026 census, and a quiz. |
 
-The two pages link to each other. They're static, with no build step. The lab uses ES modules, so preview the site from a local server:
+The pages link to each other, and `site/img/` holds the home page thumbnails. They're static, with no build step. The lab uses ES modules, so preview the site from a local server:
 
 ```bash
 python3 -m http.server --directory site 8000
@@ -26,7 +27,7 @@ python3 -m http.server --directory site 8000
 - **Phones:** on small screens the 3D stage stays pinned at the top while you scroll through the traits, so every change is visible. Touch devices render at lower pixel density with fewer fur layers and smaller shadows, and the 3D view pauses when it's off screen or the tab is hidden.
 - **Share:** the URL hash holds the creature (`#g=` phenotype, `&a=` the 18-digit genotype, `&p=` the parents).
 
-### Files (in `site/`)
+### Files (in `site/lab/`)
 
 - `profile.js`: gene pool data, the profile generator, and the inheritance engine (`breed`, `dom`, `express`).
 - `app.js`: the Three.js scene, the creature builder, the UI, and the breeding pen.
