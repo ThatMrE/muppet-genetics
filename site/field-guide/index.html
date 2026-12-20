@@ -30,8 +30,8 @@ a{color:var(--pink)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--band);color:var(--bandink)}
 .hero p{font-size:18px}
-.hero .back{margin:0 0 12px;font-size:15px}
-.hero .back a{color:var(--bandink);font-weight:800;display:inline-block;padding-block:10px;margin-block:-10px}
+.hero .back{margin:-9px 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:0 22px}
+.hero .back a{color:var(--bandink);font-weight:800;display:inline-block;padding-block:9px}
 .hero .note{font-size:14px;opacity:.9;margin-top:6px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:22px}
 .fig{background:rgb(255 255 255/.12);border-radius:14px;padding:14px 16px}
@@ -171,7 +171,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <header class="hero band">
  <div class="wrap">
-  <p class="back"><a href="../">← Muppet Genomics Lab: build one in 3D</a></p>
+  <p class="back"><a href="../">← Muppet Genomics Lab home</a><a href="../lab/">Build one in 3D</a></p>
   <h1>Muppet genetics</h1>
   <p>One founder, one old spring coat, seventy years. Every Henson lineage descends from a 1955 puppet called Kermit, radiated into a dozen niches by 1991, then split into three isolated gene pools that now evolve on their own.</p>
   <div class="figs">
@@ -185,7 +185,7 @@ footer{font-size:14px;color:var(--soft)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a class="site" href="../">3D lab</a><a href="#tree-sec">Family tree</a><a href="#heredity">How heredity works</a><a href="#founders">Founders</a><a href="#germline">Performer germline</a><a href="#families">Bloodlines</a><a href="#crosses">Couplings</a><a href="#xy">XY cross</a><a href="#lab">Cross lab</a><a href="#future">Future</a><a href="#creator">Creator</a><a href="#census">2026 census</a><a href="#evolution">Evolution</a><a href="#quiz">Test yourself</a><a href="#sources">Sources</a>
+ <a class="site" href="../lab/">3D lab</a><a href="#tree-sec">Family tree</a><a href="#heredity">How heredity works</a><a href="#founders">Founders</a><a href="#germline">Performer germline</a><a href="#families">Bloodlines</a><a href="#crosses">Couplings</a><a href="#xy">XY cross</a><a href="#lab">Cross lab</a><a href="#future">Future</a><a href="#creator">Creator</a><a href="#census">2026 census</a><a href="#evolution">Evolution</a><a href="#quiz">Test yourself</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band" id="tree-sec">
@@ -314,7 +314,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" id="creator">
  <div class="wrap">
   <h2>Muppet creator</h2>
-  <p>Build a creature from the population's real gene pool. Every part you pick shows which lineage it came from, and the readout tells you which of the three pools would adopt it. Hit Mutate to roll a random genome, or start from a founder. Want to see it in felt? <a href="../">Build one in 3D in the lab</a>, with a full genetic profile and breeding pen.</p>
+  <p>Build a creature from the population's real gene pool. Every part you pick shows which lineage it came from, and the readout tells you which of the three pools would adopt it. Hit Mutate to roll a random genome, or start from a founder. Want to see it in felt? <a href="../lab/">Build one in 3D in the lab</a>, with a full genetic profile and breeding pen.</p>
   <div class="mk">
    <div class="stage">
     <svg id="pup" viewBox="0 0 300 330" role="img" aria-label="Your Muppet"></svg>
