@@ -1,7 +1,7 @@
 # Netlify reads this file from the repo root (no base directory is set in the UI).
-# Publish only the 3D creator, so it is served at the site root.
+# site/ holds the 3D lab (/) and the field guide (/field-guide/).
 [build]
-  publish = "felt-genome-lab"
+  publish = "site"
 
 [[headers]]
   for = "/*"

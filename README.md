@@ -4,15 +4,17 @@ A speculative, tongue-in-cheek study of Muppet genetics: what if Jim Henson's pu
 
 ## What's here
 
-| Folder | What it is |
-| --- | --- |
-| [`genetics-overview/`](genetics-overview/) | One-page field guide: phylogeny tree, how heredity works, founders, performer germlines, 27 bloodline cards (Muppet Show, Sesame Street, Fraggle Rock, Dark Crystal, Labyrinth, Muppet Babies), couplings, a Kermit × Miss Piggy XY cross, a cross lab, evolution forecasts, a 2D creature creator with breeding, a 2026 census, and a quiz. |
-| [`felt-genome-lab/`](felt-genome-lab/) | **Muppet Genomics Lab**, a 3D creature creator built with Three.js. Live at https://muppet-genetics.netlify.app |
+Everything lives in `site/` and is live at https://muppet-genetics.netlify.app:
 
-Both are static pages with no build step. Open `genetics-overview/index.html` directly. Muppet Genomics Lab uses ES modules, so serve it from a local server:
+| Page | Path | What it is |
+| --- | --- | --- |
+| **3D lab** | `site/index.html` → `/` | Muppet Genomics Lab, a 3D creature creator built with Three.js, with a genetic profile and a breeding pen. |
+| **Field guide** | `site/field-guide/index.html` → `/field-guide/` | One-page guide: phylogeny tree, how heredity works, founders, performer germlines, 27 bloodline cards (Muppet Show, Sesame Street, Fraggle Rock, Dark Crystal, Labyrinth, Muppet Babies), couplings, a Kermit × Miss Piggy XY cross, a cross lab, evolution forecasts, a 2D creature creator with breeding, a 2026 census, and a quiz. |
+
+The two pages link to each other. They're static, with no build step. The lab uses ES modules, so preview the site from a local server:
 
 ```bash
-python3 -m http.server --directory felt-genome-lab 8000
+python3 -m http.server --directory site 8000
 ```
 
 ## Muppet Genomics Lab
@@ -24,14 +26,14 @@ python3 -m http.server --directory felt-genome-lab 8000
 - **Phones:** on small screens the 3D stage stays pinned at the top while you scroll through the traits, so every change is visible. Touch devices render at lower pixel density with fewer fur layers and smaller shadows, and the 3D view pauses when it's off screen or the tab is hidden.
 - **Share:** the URL hash holds the creature (`#g=` phenotype, `&a=` the 18-digit genotype, `&p=` the parents).
 
-### Files
+### Files (in `site/`)
 
 - `profile.js`: gene pool data, the profile generator, and the inheritance engine (`breed`, `dom`, `express`).
 - `app.js`: the Three.js scene, the creature builder, the UI, and the breeding pen.
 
 ### Deploying
 
-The Netlify site is linked to this repo, so every push to `main` redeploys https://muppet-genetics.netlify.app, and pull requests get deploy previews. The root `netlify.toml` publishes `felt-genome-lab/` as is (there's no build step) and sets the security headers.
+The Netlify site is linked to this repo, so every push to `main` redeploys https://muppet-genetics.netlify.app, and pull requests get deploy previews. The root `netlify.toml` publishes `site/` as is (there's no build step) and sets the security headers.
 
 ## Why Three.js
 
