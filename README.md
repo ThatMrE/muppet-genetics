@@ -7,7 +7,7 @@ A speculative, tongue-in-cheek study of Muppet genetics: what if Jim Henson's pu
 | Folder | What it is |
 | --- | --- |
 | [`genetics-overview/`](genetics-overview/) | One-page field guide: phylogeny tree, how heredity works, founders, performer germlines, 27 bloodline cards (Muppet Show, Sesame Street, Fraggle Rock, Dark Crystal, Labyrinth, Muppet Babies), couplings, a Kermit × Miss Piggy XY cross, a cross lab, evolution forecasts, a 2D creature creator with breeding, a 2026 census, and a quiz. |
-| [`felt-genome-lab/`](felt-genome-lab/) | **Felt Genome Lab**, a 3D creature creator built with Three.js. Live at https://felt-genome-lab.netlify.app |
+| [`felt-genome-lab/`](felt-genome-lab/) | **Felt Genome Lab**, a 3D creature creator built with Three.js. Live at https://muppet-genetics.netlify.app |
 
 Both are static pages with no build step. Open `genetics-overview/index.html` directly. Felt Genome Lab uses ES modules, so serve it from a local server:
 
@@ -27,11 +27,10 @@ python3 -m http.server --directory felt-genome-lab 8000
 
 - `profile.js`: gene pool data, the profile generator, and the inheritance engine (`breed`, `dom`, `express`).
 - `app.js`: the Three.js scene, the creature builder, the UI, and the breeding pen.
-- `netlify.toml`: static publish settings and security headers.
 
 ### Deploying
 
-Netlify publishes the `felt-genome-lab/` folder as is (`publish = "."`).
+The Netlify site is linked to this repo, so every push to `main` redeploys https://muppet-genetics.netlify.app, and pull requests get deploy previews. The root `netlify.toml` publishes `felt-genome-lab/` as is (there's no build step) and sets the security headers.
 
 ## Why Three.js
 
