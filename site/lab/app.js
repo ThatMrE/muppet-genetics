@@ -268,8 +268,17 @@ document.getElementById('breed').onclick = ()=>{
  render();
  const nm = window.FG.name(st), t = kid.rows[kid.rows.length-1];
  const sincOdds = Math.round(t.cells.filter(c=>c[2]===window.FG.SINC).length/4*100);
- const pun = '<div class="punnett"><div class="h"></div>'+B.al[8].map(y=>'<div class="h">B: '+code(t.p,y)+'</div>').join('')+
-  A.al[8].map((x,i)=>'<div class="h">A: '+code(t.p,x)+'</div>'+B.al[8].map((y,j)=>{ const c=t.cells[i*2+j]; return '<div'+(c[0]===t.pair[0]&&c[1]===t.pair[1]&&!t.mut?' class="hit"':'')+'>'+esc(t.p.o[c[2]][1])+'</div>' }).join('')).join('')+'</div>';
+ // Iris-style Punnett square: a real table, every allele named, each cell 1 of 4, one rolled cell marked in text.
+ const OUT = ['#E69F00','#56B4E9','#CC79A7','#F0E442']; // ito_seven (ggpubfigs/pypubfigs), light members for dark text
+ const outs = [...new Set(t.cells.map(c=>c[2]))], fillOf = v=>OUT[outs.indexOf(v)%OUT.length];
+ const tn = x=>esc(t.p.o[x][1].toLowerCase()), al = x=>'<code>'+code(t.p,x)+'</code> '+tn(x);
+ const pun = '<table class="punnett"><caption>Each cell is one of four equally likely pairs (1 of 4, 25%), before the 8% mutation chance.</caption>'+
+  '<tr><td></td>'+B.al[8].map(y=>'<th scope="col"><span>From B</span>'+al(y)+'</th>').join('')+'</tr>'+
+  A.al[8].map((x,i)=>'<tr><th scope="row"><span>From A</span>'+al(x)+'</th>'+B.al[8].map((y,j)=>{
+   const c=t.cells[i*2+j], hit=i===t.ia&&j===t.ib;
+   return '<td class="cell'+(hit?' hit':'')+'" style="--f:'+fillOf(c[2])+'"><b>'+tn(c[2])+'</b><small>'+code(t.p,c[0])+' / '+code(t.p,c[1])+'</small><small>1 of 4</small>'+(hit?'<i>'+(t.mut?'rolled, then mutated':'rolled')+'</i>':'')+'</td>' }).join('')+'</tr>').join('')+'</table>'+
+  '<div class="odds" role="img" aria-label="'+outs.map(v=>{const n=t.cells.filter(c=>c[2]===v).length;return tn(v)+' '+n+' of 4'}).join(', ')+'">'+t.cells.map(c=>c[2]).sort((u,v)=>outs.indexOf(u)-outs.indexOf(v)).map(v=>'<span style="--f:'+fillOf(v)+'"></span>').join('')+'</div>'+
+  '<ul class="oddkey">'+outs.map(v=>{const n=t.cells.filter(c=>c[2]===v).length;return '<li style="--f:'+fillOf(v)+'"><b>'+tn(v)+'</b> '+n+' of 4 ('+n*25+'%)'+(v===window.FG.SINC?', recessive: needs two copies':'')+'</li>'}).join('')+'</ul>';
  const rows = kid.rows.map(r=>{
   const p=r.p, nA=r.mut&&r.mut.side===0?r.mut.from:r.pair[0], nB=r.mut&&r.mut.side===1?r.mut.from:r.pair[1];
   let why;
@@ -282,7 +291,7 @@ document.getElementById('breed').onclick = ()=>{
  }).join('');
  const muts = kid.rows.filter(r=>r.mut).length, throw_ = kid.rows.filter(r=>!r.mut&&r.ph!==r.pa&&r.ph!==r.pb&&r.p.k!=='col').length;
  litter.innerHTML = '<div class="kid"><div class="phead"><div><h3>Offspring '+brood+': '+esc(nm)+'</h3><span class="id">'+esc(A.nm)+' × '+esc(B.nm)+' · '+muts+' mutation'+(muts===1?'':'s')+' · '+throw_+' throwback'+(throw_===1?'':'s')+' · now on the stage</span></div><div class="row"><button type="button" id="again">Breed a sibling</button><button type="button" id="look" class="ghost">See it on stage</button></div></div>'+
-  '<div class="kgrid"><div class="card"><h3>Temperament Punnett square</h3>'+pun+'<p style="margin:10px 0 0;color:var(--soft);font-size:14px">Outlined cell: what this child rolled. Odds of a sincere child (two <code>SINC-r</code> copies): '+sincOdds+'%.</p></div>'+
+  '<div class="kgrid"><div class="card"><h3>Temperament Punnett square</h3>'+pun+'<p style="margin:10px 0 0;color:var(--soft);font-size:14px">The outlined cell marked <b>rolled</b> is the pair this child got'+(t.mut?', before a mutation changed it':'')+'. Odds of a sincere child (two <code>SINC-r</code> copies): '+sincOdds+'%.</p></div>'+
   '<div class="card"><h3>How to read this</h3><p style="margin:0;font-size:15px">Earlier founder alleles dominate later ones, any temperament masks sincerity, and colour blends. Odds are the chance a sibling shows the same trait, before mutation (8% per gene). Save this child as a parent to start a second generation.</p></div></div>'+
   '<div class="scroll"><table class="stack"><tr><th>Gene</th><th>From A</th><th>From B</th><th>Child shows</th><th>Odds</th><th>Why</th></tr>'+rows+'</table></div></div>';
  document.getElementById('again').onclick = ()=>document.getElementById('breed').click();
