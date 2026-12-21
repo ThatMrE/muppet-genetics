@@ -279,21 +279,27 @@ document.getElementById('breed').onclick = ()=>{
    return '<td class="cell'+(hit?' hit':'')+'" style="--f:'+fillOf(c[2])+'"><b>'+tn(c[2])+'</b><small>'+code(t.p,c[0])+' / '+code(t.p,c[1])+'</small><small>1 of 4</small>'+(hit?'<i>'+(t.mut?'rolled, then mutated':'rolled')+'</i>':'')+'</td>' }).join('')+'</tr>').join('')+'</table>'+
   '<div class="odds" role="img" aria-label="'+outs.map(v=>{const n=t.cells.filter(c=>c[2]===v).length;return tn(v)+' '+n+' of 4'}).join(', ')+'">'+t.cells.map(c=>c[2]).sort((u,v)=>outs.indexOf(u)-outs.indexOf(v)).map(v=>'<span style="--f:'+fillOf(v)+'"></span>').join('')+'</div>'+
   '<ul class="oddkey">'+outs.map(v=>{const n=t.cells.filter(c=>c[2]===v).length;return '<li style="--f:'+fillOf(v)+'"><b>'+tn(v)+'</b> '+n+' of 4 ('+n*25+'%)'+(v===window.FG.SINC?', recessive: needs two copies':'')+'</li>'}).join('')+'</ul>';
+ // Iris-style inheritance table: one category per row, counted once for the summary; denominators for odds.
+ const kindOf = r => r.mut?'mut':(r.p.k==='col'&&r.pair[0]!==r.pair[1])?'blend':(r.ph!==r.pa&&r.ph!==r.pb)?'throw':(r.pair[0]===r.pair[1])?'same':'dom';
+ const KTAG = {mut:'<span class="tag m">\u2731 Mutation</span>',blend:'<span class="tag b">Blend</span>',throw:'<span class="tag t">\u21BA Throwback</span>'};
+ const gave = (r,side) => { const p=r.p; if(r.mut&&r.mut.side===side) return '<span class="was">'+alName(p,r.mut.from)+'</span><span class="now">\u2192 '+alName(p,r.mut.to)+' <em>mutated</em></span>'; return alName(p,r.pair[side]) };
+ const pips = n => '<span class="pips" aria-hidden="true">'+[0,1,2,3].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</span>';
  const rows = kid.rows.map(r=>{
-  const p=r.p, nA=r.mut&&r.mut.side===0?r.mut.from:r.pair[0], nB=r.mut&&r.mut.side===1?r.mut.from:r.pair[1];
+  const p=r.p, k=kindOf(r), n=r.cells.filter(c=>c[2]===r.ph).length;
   let why;
-  if(r.mut) why='<span class="tag m">Mutation</span> '+code(p,r.mut.from)+' copied as '+code(p,r.mut.to);
-  else if(p.k==='col'&&r.pair[0]!==r.pair[1]) why='<span class="tag">Blend</span> pigments mix (incomplete dominance)';
-  else if(r.ph!==r.pa&&r.ph!==r.pb) why='<span class="tag">Throwback</span> a hidden allele surfaced';
-  else if(r.pair[0]===r.pair[1]) why='Same allele from both parents';
+  if(k==='mut') why=KTAG.mut+' '+code(p,r.mut.from)+' was copied as '+code(p,r.mut.to);
+  else if(k==='blend') why=KTAG.blend+' pigments mix (incomplete dominance)';
+  else if(k==='throw') why=KTAG.throw+' a hidden allele surfaced: neither parent shows it';
+  else if(k==='same') why='Same allele from both parents';
   else why='Dominant over '+esc(p.o[r.pair[0]===r.ph?r.pair[1]:r.pair[0]][1].toLowerCase());
-  return '<tr><td data-l="Gene"><code>'+p.g+'</code> '+p.l+'</td><td data-l="From A">'+alName(p,nA)+'</td><td data-l="From B">'+alName(p,nB)+'</td><td data-l="Child shows"><strong>'+esc(p.o[r.ph][1])+'</strong></td><td data-l="Odds">'+r.odds+'%</td><td data-l="Why">'+why+'</td></tr>';
+  const odds = n ? pips(n)+'<b>'+n+' of 4</b> <small>('+n*25+'%)</small>' : pips(0)+'<b>0 of 4</b> <small>only by mutation</small>';
+  return '<tr class="'+(k==='mut'||k==='throw'?'ex':'')+'"><td data-l="Gene"><code>'+p.g+'</code> '+p.l+'</td><td data-l="A gave">'+gave(r,0)+'</td><td data-l="B gave">'+gave(r,1)+'</td><td data-l="Child shows"><strong>'+esc(p.o[r.ph][1])+'</strong></td><td data-l="Sibling odds" class="odd">'+odds+'</td><td data-l="Why">'+why+'</td></tr>';
  }).join('');
- const muts = kid.rows.filter(r=>r.mut).length, throw_ = kid.rows.filter(r=>!r.mut&&r.ph!==r.pa&&r.ph!==r.pb&&r.p.k!=='col').length;
+ const kinds = kid.rows.map(kindOf), muts = kinds.filter(k=>k==='mut').length, throw_ = kinds.filter(k=>k==='throw').length;
  litter.innerHTML = '<div class="kid"><div class="phead"><div><h3>Offspring '+brood+': '+esc(nm)+'</h3><span class="id">'+esc(A.nm)+' × '+esc(B.nm)+' · '+muts+' mutation'+(muts===1?'':'s')+' · '+throw_+' throwback'+(throw_===1?'':'s')+' · now on the stage</span></div><div class="row"><button type="button" id="again">Breed a sibling</button><button type="button" id="look" class="ghost">See it on stage</button></div></div>'+
   '<div class="kgrid"><div class="card"><h3>Temperament Punnett square</h3>'+pun+'<p style="margin:10px 0 0;color:var(--soft);font-size:14px">The outlined cell marked <b>rolled</b> is the pair this child got'+(t.mut?', before a mutation changed it':'')+'. Odds of a sincere child (two <code>SINC-r</code> copies): '+sincOdds+'%.</p></div>'+
   '<div class="card"><h3>How to read this</h3><p style="margin:0;font-size:15px">Earlier founder alleles dominate later ones, any temperament masks sincerity, and colour blends. Odds are the chance a sibling shows the same trait, before mutation (8% per gene). Save this child as a parent to start a second generation.</p></div></div>'+
-  '<div class="scroll"><table class="stack"><tr><th>Gene</th><th>From A</th><th>From B</th><th>Child shows</th><th>Odds</th><th>Why</th></tr>'+rows+'</table></div></div>';
+  '<div class="scroll"><table class="stack inh"><caption>How each of the nine genes passed down. Sibling odds count how many of the four equally likely allele pairs give a sibling the same trait, before the 8% mutation chance. Shaded rows are the exceptions: mutations and throwbacks.</caption><tr><th scope="col">Gene</th><th scope="col">A gave</th><th scope="col">B gave</th><th scope="col">Child shows</th><th scope="col">Sibling odds</th><th scope="col">Why</th></tr>'+rows+'</table></div></div>';
  document.getElementById('again').onclick = ()=>document.getElementById('breed').click();
  document.getElementById('look').onclick = ()=>document.querySelector('.stage').scrollIntoView({behavior:reduced?'auto':'smooth'});
  msg.textContent = nm+' hatched from '+A.nm+' × '+B.nm+'.';
