@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muppet Genomics Lab</title>
 <meta name="description" content="An unofficial, playful study of Muppet genetics: build a puppet creature in 3D and breed it, or read the field guide to seventy years of Henson lineages.">
+<link rel="canonical" href="https://muppet-genetics.netlify.app/">
 <meta name="theme-color" content="#4cc35a">
+<meta property="og:site_name" content="Muppet Genomics Lab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Muppet Genomics Lab">
 <meta property="og:description" content="Build a puppet creature in 3D and breed it, or read the field guide to seventy years of Henson lineages.">
+<meta property="og:url" content="https://muppet-genetics.netlify.app/">
 <meta property="og:image" content="https://muppet-genetics.netlify.app/img/lab.jpg">
+<meta property="og:image:alt" content="A blue shaggy puppet creature with googly eyes, rendered in 3D">
+<meta property="og:image:width" content="568">
+<meta property="og:image:height" content="568">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muppet Genomics Lab">
+<meta name="twitter:description" content="Build a puppet creature in 3D and breed it, or read the field guide to seventy years of Henson lineages.">
+<meta name="twitter:image" content="https://muppet-genetics.netlify.app/img/lab.jpg">
+<meta name="twitter:image:alt" content="A blue shaggy puppet creature with googly eyes, rendered in 3D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
  // Share links made before the lab moved to /lab/ looked like /#g=...: forward them.
  const toLab = () => { if (/(^#|&)g=\d{9}/.test(location.hash)) location.replace('lab/' + location.hash) };
@@ -19,35 +32,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f2a19;--panel:#173a24;--panel2:#1f4a2f;--line:#2c5c3d;--ink:#f3f7f1;--soft:#b9d0bf;--pink:#ff5fa2;--yellow:#ffc93c;--green:#4cc35a}
+:root{color-scheme:dark;--bg:#0f2a19;--panel:#173a24;--panel2:#1f4a2f;--line:#2c5c3d;--edge:#8fbfa0;--ink:#f3f7f1;--soft:#b9d0bf;--pink:#ff5fa2;--on-fill:#1a1020;--yellow:#ffc93c;--green:#4cc35a;--focus:#ffe56a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
 h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .35em}
 p{margin:0 0 1em;max-width:62ch}
 a{color:var(--yellow)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+::selection{background:var(--pink);color:var(--on-fill)}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);background:#10241a;color:#f4fff6;font-weight:800;padding:10px 16px;border-radius:999px;z-index:20;text-decoration:none;border:3px solid var(--focus)}
+.skip:focus{transform:none}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
 .top{background:var(--green);color:#0b2414;padding-block:clamp(28px,6vw,64px)}
 .top h1{font-size:clamp(40px,7vw,68px);font-weight:700}
 .top p{font-size:clamp(17px,2.2vw,20px);margin:0}
+.top a:focus-visible{outline-color:#0b2414}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-block:clamp(24px,4vw,44px)}
-.card{display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;border:3px solid transparent;transition:transform .15s,border-color .15s}
-.card:hover,.card:focus-visible{border-color:var(--pink);transform:translateY(-3px);outline:none}
-.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top;background:var(--panel2)}
-.card img.left{object-position:left top}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;border:2px solid var(--edge);transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--pink);transform:translateY(-3px)}
+.card:focus-visible{border-color:var(--pink);outline:3px solid var(--focus);outline-offset:3px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;min-height:0;flex:0 0 auto;object-fit:cover;object-position:center top;background:var(--panel2)}
 .card .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h2{font-size:30px;font-weight:600;color:var(--ink)}
 .card .k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
 .card ul{margin:2px 0 12px;padding-left:1.1em;color:var(--soft);font-size:15.5px}
-.card .go{margin-top:auto;align-self:flex-start;background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center}
-.about{background:var(--panel);border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:28px}
+.card .go{margin-top:auto;align-self:flex-start;background:var(--pink);color:var(--on-fill);font-weight:800;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center}
+.about{background:var(--panel);border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:28px;border:2px solid var(--edge)}
 .about h2{font-size:24px;font-weight:600}
 .about p{color:var(--soft);font-size:16px}
 .about p:last-child{margin:0}
 .foot{color:var(--soft);font-size:14px;margin-block:0 32px}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
  <div class="wrap">
   <h1>Muppet Genomics Lab</h1>
@@ -55,7 +74,7 @@ a{color:var(--yellow)}
  </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
  <div class="cards">
   <a class="card" href="lab/">
    <img src="img/lab.jpg" alt="A blue shaggy puppet creature with googly eyes rendered in 3D" width="568" height="568">
@@ -71,7 +90,7 @@ a{color:var(--yellow)}
    </div>
   </a>
   <a class="card" href="field-guide/">
-   <img class="left" src="img/guide.jpg" alt="The field guide's family tree of twelve Muppet lineages from 1955 to 2026" width="812" height="640">
+   <img src="img/guide.jpg" alt="The field guide's family tree of twelve Muppet lineages from 1955 to 2026" width="1200" height="900">
    <div class="body">
     <span class="k">Read and explore</span>
     <h2>Field guide</h2>
