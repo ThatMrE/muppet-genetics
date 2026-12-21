@@ -73,7 +73,7 @@ function breed(A,B,rnd){
   const ph=dom(p,pair),cells=[];
   for(const x of A[i])for(const y of B[i])cells.push([x,y,dom(p,[x,y])]);
   const odds=Math.round(cells.filter(c=>c[2]===ph).length/4*100);
-  return{p,pair,ph,mut,odds,cells,pa:dom(p,A[i]),pb:dom(p,B[i])};
+  return{p,pair,ph,mut,odds,cells,ia,ib,pa:dom(p,A[i]),pb:dom(p,B[i])};
  });
  const al=rows.map(r=>r.pair);
  return{al,g:express(al),rows};
