@@ -2,6 +2,8 @@
 
 A speculative, tongue-in-cheek study of Muppet genetics: what if Jim Henson's puppets really did inherit their traits? An unofficial fan project for fun and learning. It is not affiliated with or endorsed by The Muppets Studio, Disney, Sesame Workshop or The Jim Henson Company. All character names belong to their owners.
 
+Licensed under the [MIT License](LICENSE).
+
 ## What's here
 
 Everything lives in `site/` and is live at https://muppet-genetics.netlify.app:

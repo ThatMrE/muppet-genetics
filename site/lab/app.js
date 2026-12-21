@@ -198,7 +198,7 @@ function readHash(){
 const fromHash = readHash(); if(fromHash){ st = fromHash.g; sal = fromHash.al; lin = fromHash.lin }
 const ctl = document.getElementById('ctl'), msg = document.getElementById('msg');
 ctl.innerHTML = '<fieldset><legend>Start from a founder</legend><div class="chips">'+Object.keys(FOUND).map(f=>'<button type="button" data-f="'+f+'">'+(f==='Bird'?'Big Bird':f)+'</button>').join('')+'</div></fieldset>'+
- P.map(g=>'<fieldset><legend>'+g.l+'</legend><div class="chips">'+g.o.map(o=>g.sw?'<button type="button" class="sw" data-k="'+g.k+'" data-v="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="background:'+o[0]+'"></button>':'<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></fieldset>').join('');
+ P.map(g=>'<fieldset><legend>'+g.l+'</legend><div class="chips">'+g.o.map(o=>g.sw?'<button type="button" class="sw" data-k="'+g.k+'" data-v="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'"><span class="dot" style="--sw:'+o[0]+';background:'+o[0]+'"></span></button>':'<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></fieldset>').join('');
 
 function renderProfile(){
  const r = profile(st,sal), el = document.getElementById('profile');

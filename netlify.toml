@@ -1,10 +1,18 @@
 # Netlify reads this file from the repo root (no base directory is set in the UI).
-# site/ holds the 3D lab (/) and the field guide (/field-guide/).
+# site/ is published as-is: home at /, the 3D lab at /lab/, and the field guide at /field-guide/.
 [build]
   publish = "site"
 
 [[headers]]
   for = "/*"
   [headers.values]
+    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+    # Inline scripts and styles are part of the static pages. Scripts may load
+    # Three.js from jsDelivr; styles may load Nunito and Fredoka from Google Fonts.
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; upgrade-insecure-requests"

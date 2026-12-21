@@ -5,23 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muppet genetics field guide · Muppet Genomics Lab</title>
 <meta name="description" content="An unofficial, playful field guide that treats Jim Henson's puppets as a hereditary population: family tree, bloodlines, crosses, an XY cross, forecasts and a creature creator.">
-<meta name="theme-color" content="#2f9e44">
+<link rel="canonical" href="https://muppet-genetics.netlify.app/field-guide/">
+<meta name="theme-color" content="#4cc35a">
+<meta property="og:site_name" content="Muppet Genomics Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Muppet genetics field guide">
+<meta property="og:description" content="A playful field guide to Muppet heredity: family tree, bloodlines, crosses, a 2026 census, and a creature creator.">
+<meta property="og:url" content="https://muppet-genetics.netlify.app/field-guide/">
+<meta property="og:image" content="https://muppet-genetics.netlify.app/img/guide.jpg">
+<meta property="og:image:alt" content="A timeline of twelve Muppet lineages from 1955 to 2026">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muppet genetics field guide">
+<meta name="twitter:description" content="A playful field guide to Muppet heredity: family tree, bloodlines, crosses, a 2026 census, and a creature creator.">
+<meta name="twitter:image" content="https://muppet-genetics.netlify.app/img/guide.jpg">
+<meta name="twitter:image:alt" content="A timeline of twelve Muppet lineages from 1955 to 2026">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#13241a,#eaf3ec);--soft:light-dark(#4a5d50,#a9bcae);
---panel:light-dark(#f1f7f2,#15231a);--line:light-dark(#d6e4d9,#264030);
---green:#2f9e44;--band:light-dark(#2f9e44,#17552a);--bandink:#ffffff;
---pink:light-dark(#d63a80,#ff6fae);--yellow:light-dark(#d99a00,#f6c437);--orange:light-dark(#e06a12,#ff9a4a);--grey:light-dark(#8a958d,#77867c);
+--panel:light-dark(#f1f7f2,#15231a);--line:light-dark(#d6e4d9,#264030);--edge:light-dark(#245c3a,#9dccb0);
+--green:light-dark(#146b32,#3dbe62);--band:light-dark(#4cc35a,#17552a);--bandink:light-dark(#0b2414,#ffffff);
+--pink-fill:#ff5fa2;--on-fill:#1a1020;--pink:light-dark(#c51670,#ff8ab8);--mark:light-dark(#a31262,#ff8ab8);
+--focus:light-dark(#0b2414,#ffe56a);
+--yellow:light-dark(#d99a00,#f6c437);--orange:light-dark(#e06a12,#ff9a4a);--grey:light-dark(#8a958d,#77867c);
 --disney:light-dark(#2f9e44,#57c46a);
 /* Figure palette: ito_seven from ggpubfigs/pypubfigs (Steenwyk and Rokas 2021), styled after Iris */
 --f-disney:#009E73;--f-sesame:#E69F00;--f-henson:#D55E00;--f-ended:light-dark(#8a958d,#77867c);--f-event:#CC79A7;--f-blue:#0072B2;--f-sky:#56B4E9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+::selection{background:var(--pink-fill);color:var(--on-fill)}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);background:#10241a;color:#f4fff6;font-weight:800;padding:10px 16px;border-radius:999px;z-index:30;text-decoration:none;border:3px solid var(--focus)}
+.skip:focus{transform:none}
 h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
 h1{font-size:clamp(38px,6vw,56px);font-weight:700}
 h2{font-size:clamp(28px,4vw,40px);font-weight:600}
@@ -34,32 +57,34 @@ a{color:var(--pink)}
 .hero p{font-size:18px}
 .hero .back{margin:-9px 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:0 22px}
 .hero .back a{color:var(--bandink);font-weight:800;display:inline-block;padding-block:9px}
-.hero .note{font-size:14px;opacity:.9;margin-top:6px}
+.hero .note{font-size:14px;margin-top:6px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:22px}
 .fig{background:rgb(255 255 255/.12);border-radius:14px;padding:14px 16px}
 .fig b{display:block;font:600 clamp(30px,4vw,42px)/1 Fredoka,sans-serif}
 .fig span{font-size:14.5px}
-nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;background:var(--panel)}
-nav.scroll a.site{background:var(--pink);color:#fff}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;outline:none}
-@media(max-width:900px){nav.scroll{position:static}}
-.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
-@media(max-width:860px){.tree{grid-template-columns:minmax(0,1fr)}}
-#svgbox{width:100%;overflow:hidden}
-#tree{display:block;width:100%}
-#tree text{font:600 13px Nunito,sans-serif;fill:var(--ink)}
+nav.scroll{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;background:var(--panel);border:2px solid transparent}
+nav.scroll a.site{background:var(--pink-fill);color:var(--on-fill)}
+nav.scroll a:hover{background:var(--pink-fill);color:var(--on-fill)}
+@media(max-width:900px){html{scroll-padding-top:16px}nav.scroll{position:static}}
+.tree{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:1200px){.tree{grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:28px}}
+#svgbox{width:100%;max-width:100%;overflow:hidden}
+#tree{display:block;width:100%;max-width:100%;height:auto}
+#tree text{font-family:Nunito,sans-serif;font-weight:600;font-size:13px;fill:var(--ink)}
+#tree text[font-size="12"]{font-size:12px}
 #tree .yr{fill:var(--soft);font-weight:600}
 #tree .ev{fill:var(--ink);font-weight:800}
 #tree .own{fill:var(--soft);font-weight:600}
 #tree .lane{cursor:pointer}
 #tree .lane:focus{outline:none}
-#tree .lane:focus .hit,#tree .lane.on .hit{fill:var(--panel)}
+#tree .lane.on .hit{fill:var(--panel)}
+#tree .lane:focus-visible .hit{fill:var(--panel);stroke:var(--focus);stroke-width:3}
 .detail{background:var(--panel);border-radius:16px;padding:18px 20px}
 .detail .pool{font-weight:800;font-size:14.5px}
 .detail dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15.5px}
 .detail dt{font-weight:800;color:var(--soft)}
-.detail dd{margin:0}
+.detail dd{margin:0;overflow-wrap:anywhere}
 .cap{font-size:14.5px;color:var(--soft);margin-top:8px}
 .k1,.k2,.k3,.k4,.k5{font-weight:800;color:var(--ink);white-space:nowrap}.k1::before,.k2::before,.k3::before,.k4::before{content:'';display:inline-block;width:18px;height:10px;border-radius:5px;margin-right:5px;vertical-align:1px;background:var(--kc)}
 .k1{--kc:var(--f-disney)}.k2{--kc:var(--f-sesame)}.k3{--kc:var(--f-henson)}.k4{--kc:var(--f-ended)}
@@ -87,10 +112,10 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;
 .axis>div{position:relative;height:20px}
 .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
-.seg{display:flex;align-items:center;justify-content:center;font:800 12px Nunito,sans-serif;color:#fff;box-shadow:0 0 0 1.5px var(--panel)}
+.seg{display:flex;align-items:center;justify-content:center;font:800 12px Nunito,sans-serif;color:#13241a;box-shadow:0 0 0 1.5px var(--panel)}
+.seg.c0{color:#fff}
 .alt .seg{box-shadow:0 0 0 1.5px var(--bg)}
 .seg.gap{background:repeating-linear-gradient(135deg,var(--f-ended) 0 2px,transparent 2px 6px);box-shadow:none}
-.seg.c1,.seg.c2{color:#13241a}
 .g small b{font-weight:800;color:var(--ink)}
 @media(max-width:560px){.axis{margin-left:0}}
 .fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
@@ -98,7 +123,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;
 .fam ul{margin:0;padding-left:18px}
 .fam li{margin-bottom:4px}
 .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:6px}
-.tag.on{background:var(--green);color:#fff}.tag.ex{background:var(--pink);color:#fff}
+.tag.on{background:#4cc35a;color:#0b2414}.tag.ex{background:var(--pink-fill);color:var(--on-fill)}
 .fam .sp{font-weight:800;color:var(--soft);font-size:14.5px;margin:-4px 0 8px}
 .fam .pc{border-top:1px solid var(--line);padding-top:8px;margin:10px 0 0;font-size:15.5px}
 .fam .rd{margin:0 0 6px}
@@ -114,18 +139,20 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;
 .mk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:780px){.mk{grid-template-columns:minmax(0,1fr)}}
 .stage{background:var(--panel);border-radius:20px;padding:16px;text-align:center}
-@media(min-width:781px){.stage{position:sticky;top:76px}}
+@media(min-width:781px){.stage{position:sticky;top:16px}}
+@media(min-width:901px){.stage{top:124px}}
 #pup{width:100%;max-width:340px;display:block;margin:0 auto}
 .nm{font:600 30px/1.1 Fredoka,sans-serif;color:var(--pink);margin:6px 0 10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--edge)}
 .ctl fieldset{border:0;padding:0;margin:0 0 14px}
 .ctl legend{font-weight:800;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border:2px solid transparent}
-.chips button[aria-pressed=true]{border-color:var(--pink);background:var(--bg)}
-.chips .sw{width:44px;height:44px;padding:0;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
-.chips .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.chips button{background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border:2px solid var(--edge)}
+.chips button[aria-pressed=true]{border-color:var(--mark);background:var(--bg);color:var(--ink)}
+.chips .sw{width:44px;height:44px;min-height:44px;padding:3px;border:3px solid var(--edge);background:var(--bg);box-shadow:none}
+.chips .sw .dot{display:block;width:100%;height:100%;border-radius:inherit}
+.chips .sw[aria-pressed=true]{border-color:var(--mark);box-shadow:0 0 0 2px var(--mark);background:var(--bg)}
 .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
 .readout>div{background:var(--panel);border-radius:16px;padding:16px 18px}
 .readout ul{margin:0;padding-left:18px;font-size:15.5px}
@@ -153,13 +180,17 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line
 .lab{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-weight:800;margin:0 0 6px}
-select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
-select:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-button{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);margin-bottom:14px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--pink-fill);color:var(--on-fill);cursor:pointer}
+button:hover{background:#ff4a96}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--edge)}
+button.ghost:hover{background:transparent;border-color:var(--mark);color:var(--ink)}
+.chips button:hover{background:var(--panel);color:var(--ink)}
+.chips button[aria-pressed=true]:hover{background:var(--bg)}
+.chips .sw:hover{background:var(--bg)}
 .out{background:var(--panel);border-radius:16px;padding:18px 20px}
-.roll{margin-top:14px;border:2px dashed var(--pink)}
+.roll{margin-top:14px;border:2px dashed var(--mark)}
 .kidb{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 button.sm{margin-top:12px;font-size:14px;min-height:44px;padding:8px 14px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .mu{color:var(--pink);font-weight:800}
@@ -195,6 +226,7 @@ footer{font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="hero band">
  <div class="wrap">
@@ -215,10 +247,11 @@ footer{font-size:14px;color:var(--soft)}
  <a class="site" href="../lab/">3D lab</a><a href="#tree-sec">Family tree</a><a href="#heredity">How heredity works</a><a href="#founders">Founders</a><a href="#germline">Performer germline</a><a href="#families">Bloodlines</a><a href="#crosses">Couplings</a><a href="#xy">XY cross</a><a href="#lab">Cross lab</a><a href="#future">Future</a><a href="#creator">Creator</a><a href="#census">2026 census</a><a href="#evolution">Evolution</a><a href="#quiz">Test yourself</a><a href="#sources">Sources</a>
 </nav>
 
+<main id="main">
 <section class="band" id="tree-sec">
  <div class="wrap">
   <h2>The phylogeny: twelve lineages, one root</h2>
-  <p class="cap">Tap a lineage. Colour and the label after each name show who holds it now: <span class="k1">Disney (Muppets Studio)</span>, <span class="k2">Sesame Workshop</span>, <span class="k3">Jim Henson Company</span>, <span class="k4">ended before the split</span>. <span class="k5">Dashed lines</span> mark the big population events. An arrow means still extant; † means extinct.</p>
+  <p class="cap">Tap a lineage. Colour shows who holds it now: <span class="k1">Disney (Muppets Studio)</span>, <span class="k2">Sesame Workshop</span>, <span class="k3">Jim Henson Company</span>, <span class="k4">ended before the split</span>. <span class="k5">Dashed lines</span> mark Henson's death (1990), the Sesame split (2000) and Disney's purchase (2004). An arrow means still extant; † means extinct.</p>
   <div class="tree">
    <div id="svgbox"><svg id="tree" role="img" aria-label="Timeline tree of twelve Henson puppet lineages from 1955 to 2026. Four early lines ended before the rights split; The Muppets, Sesame Street, Sesame co-productions and Fraggle Rock are still extant."></svg></div>
    <aside class="detail" id="detail" aria-live="polite"></aside>
@@ -436,6 +469,7 @@ footer{font-size:14px;color:var(--soft)}
   <footer><p>An affectionate, unofficial fan explainer, part of <a href="../">Muppet Genomics Lab</a>. Not affiliated with or endorsed by The Muppets Studio, Disney, Sesame Workshop or The Jim Henson Company. Muppets and related characters belong to their respective owners.</p></footer>
  </div>
 </section>
+</main>
 
 <script>
 {
@@ -458,7 +492,6 @@ const L=[
 ];
 const EV=[[1990,'Henson dies'],[2000,'Sesame split'],[2004,'Disney buys']];
 const svg=document.getElementById('tree'),box=document.getElementById('svgbox'),det=document.getElementById('detail');
-const NS='http://www.w3.org/2000/svg';
 let sel='mup';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(id){
@@ -467,44 +500,82 @@ function show(id){
  det.innerHTML='<h3>'+esc(l.n)+'</h3><div class="pool" style="--kc:'+POOL[l.pool]+'"><span class="k1" style="--kc:'+POOL[l.pool]+'"></span>'+esc(POOLNAME[l.pool])+'</div><dl><dt>Years</dt><dd>'+esc(yrs)+'</dd><dt>Status</dt><dd>'+esc(l.st)+'</dd><dt>Gene pool</dt><dd>'+esc(l.genes)+'</dd><dt>Notes</dt><dd>'+esc(l.notes)+'</dd></dl>';
  svg.querySelectorAll('.lane').forEach(g=>g.classList.toggle('on',g.dataset.id===id));
 }
+let measureCtx;
+function textWidth(text,size){
+ if(!measureCtx) measureCtx=document.createElement('canvas').getContext('2d');
+ measureCtx.font='600 '+size+'px Nunito,sans-serif';
+ return measureCtx.measureText(text).width;
+}
 function draw(){
- const W=box.clientWidth||700,R=34,top=40,EVH=EV.length*17+6,H=top+L.length*R+10+EVH;
- const left=8,right=W-10,x=y=>left+(y-1953)/(2027-1953)*(right-left);
- svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+ const W=box.clientWidth||700;
+ const narrow=W<720;
+ const R=narrow?50:36, top=30, H=top+L.length*R+12;
+ const gutter=narrow?0:Math.min(248,Math.round(W*0.34));
+ const plotL=gutter?gutter+14:16, plotR=W-16;
+ const x=yr=>plotL+(yr-1953)/(2026-1953)*((plotR-18)-plotL);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.setAttribute('height',H);
+ const yOf=id=>{const i=L.findIndex(l=>l.id===id);return top+i*R+(narrow?34:R/2)};
  let s='';
- const ticks=W<520?[1955,1980,2005]:[1955,1965,1975,1985,1995,2005,2015,2025];
- ticks.forEach(t=>{s+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--line)"/><text class="yr" x="'+x(t)+'" y="'+(top-14)+'" text-anchor="middle">'+t+'</text>'});
- EV.forEach(([y,t],i)=>{s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--f-event)" stroke-dasharray="4 4" stroke-width="2"/>'});
- const yOf=id=>top+L.findIndex(l=>l.id===id)*R+R/2+4;
+ const ticks=[1955];
+ [1965,1975,1985,1995,2005,2015].forEach(t=>{
+  if(x(t)-x(ticks[ticks.length-1])>=58 && x(2025)-x(t)>=58) ticks.push(t);
+ });
+ ticks.push(2025);
+ ticks.forEach(t=>{
+  const tx=x(t), anchor=tx<28?'start':tx>W-28?'end':'middle';
+  s+='<line x1="'+tx+'" x2="'+tx+'" y1="22" y2="'+(H-8)+'" stroke="var(--line)"/>';
+  s+='<text class="yr" x="'+tx+'" y="15" text-anchor="'+anchor+'">'+t+'</text>';
+ });
+ EV.forEach(([y])=>{s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="22" y2="'+(H-8)+'" stroke="var(--f-event)" stroke-dasharray="4 4" stroke-width="2"/>'});
  L.forEach(l=>{
   if(!l.p)return;
   const y1=yOf(l.p),y2=yOf(l.id),bx=x(l.b);
   s+='<path d="M'+bx+' '+y1+' C'+bx+' '+(y1+y2)/2+' '+bx+' '+(y1+y2)/2+' '+(bx+6)+' '+y2+'" fill="none" stroke="var(--soft)" stroke-width="1.5" opacity=".7"/>';
  });
- L.forEach((l,i)=>{
-  const y=yOf(l.id),c=POOL[l.pool],x0=x(l.seg[0][0]);
-  let g='<g class="lane'+(l.id===sel?' on':'')+'" data-id="'+l.id+'" tabindex="0" role="button" aria-label="'+esc(l.n)+'"><rect class="hit" x="0" y="'+(y-R/2-4)+'" width="'+W+'" height="'+R+'" rx="8" fill="transparent"/>';
-  const last=l.seg[l.seg.length-1];
+ L.forEach(l=>{
+  const y=yOf(l.id), c=POOL[l.pool], size=narrow?12:13;
+  const hitY=narrow?y-30:y-R/2+3, hitH=narrow?42:R-6;
+  let g='<g class="lane'+(l.id===sel?' on':'')+'" data-id="'+l.id+'" tabindex="0" role="button" aria-label="'+esc(l.n)+', '+esc(OWN[l.pool])+'">';
+  g+='<rect class="hit" x="6" y="'+hitY+'" width="'+(W-12)+'" height="'+hitH+'" rx="8" fill="transparent"/>';
+  const x0=x(l.seg[0][0]), last=l.seg[l.seg.length-1];
   if(l.seg.length>1)g+='<line x1="'+x0+'" x2="'+x(last[1])+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>';
-  l.seg.forEach(([a,b])=>{
-   const w=Math.max(8,x(b)-x(a));
-   g+='<rect x="'+x(a)+'" y="'+(y-5)+'" width="'+w+'" height="10" rx="5" fill="'+c+'"/>';
-  });
-  if(l.st.startsWith('Extant'))g+='<path d="M'+(x(last[1])+4)+' '+(y-6)+' l8 6 l-8 6z" fill="'+c+'"/>';
-  if(l.st.startsWith('Extinct'))g+='<text x="'+(x(last[1])+6)+'" y="'+(y+4)+'" fill="var(--soft)">\u2020</text>';
-  const lab=esc(l.n),own=' \u00b7 '+OWN[l.pool],tw=(l.n.length+own.length)*7.2,ax=x0+tw+8>right?Math.max(left,right-tw):x0;
-  g+='<text x="'+ax+'" y="'+(y-9)+'">'+lab+'<tspan class="own">'+own+'</tspan></text></g>';
+  l.seg.forEach(([a,b])=>{g+='<rect x="'+x(a)+'" y="'+(y-5)+'" width="'+Math.max(6,x(b)-x(a))+'" height="10" rx="5" fill="'+c+'"/>'});
+  if(l.st.startsWith('Extant'))g+='<path d="M'+(x(last[1])+2)+' '+(y-6)+' l8 6 l-8 6z" fill="'+c+'"/>';
+  if(l.st.startsWith('Extinct'))g+='<text x="'+(Math.min(x(last[1])+8,W-16))+'" y="'+(y+4)+'" fill="var(--soft)">\u2020</text>';
+  const own=' \u00b7 '+OWN[l.pool];
+  let label=l.n+own;
+  if(gutter){
+   if(textWidth(label,size)>gutter-18) label=l.n;
+   g+='<text font-size="'+size+'" x="10" y="'+(y+4)+'">'+esc(label)+'</text>';
+  }else{
+   if(textWidth(label,size)>W-20) label=l.n;
+   const tw=textWidth(label,size);
+   let ax=x0;
+   if(ax+tw>W-12) ax=Math.max(8,W-12-tw);
+   g+='<text font-size="'+size+'" x="'+ax+'" y="'+(y-14)+'">'+esc(label)+'</text>';
+  }
+  g+='</g>';
   s+=g;
  });
- EV.forEach(([y,t])=>{});
  svg.innerHTML=s;
- const evlab=EV;
- evlab.forEach(([y,t],i)=>{const tx=document.createElementNS(NS,'text');tx.setAttribute('class','ev');const lbl=t+' ('+y+')',far=x(y)+5+lbl.length*7.4>right;tx.setAttribute('x',far?x(y)-5:x(y)+5);if(far)tx.setAttribute('text-anchor','end');tx.setAttribute('y',H-EVH+14+i*17);tx.textContent=lbl;svg.appendChild(tx)});
+ svg.querySelectorAll('g.lane > text').forEach(tx=>{
+  let b=tx.getBBox();
+  if(b.x<4) tx.setAttribute('x','4');
+  b=tx.getBBox();
+  if(b.x+b.width<=W-6) return;
+  if(tx.textContent.includes('\u00b7')){
+   tx.textContent=tx.textContent.split('\u00b7')[0].trim();
+   b=tx.getBBox();
+  }
+  if(b.x+b.width>W-6) tx.setAttribute('x',String(Math.max(4,W-6-b.width)));
+ });
 }
 svg.addEventListener('click',e=>{const g=e.target.closest('.lane');if(g)show(g.dataset.id)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.lane');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
 const ro=new ResizeObserver(()=>{draw();show(sel)});ro.observe(box);
 draw();show(sel);
+if(document.fonts) document.fonts.ready.then(()=>{draw();show(sel)});
 
 /* Germline */
 const PC=['var(--f-blue)','var(--f-sesame)','var(--f-event)','var(--f-sky)'];
@@ -695,7 +766,7 @@ const FOUND={Kermit:{head:'wide',col:'#3fae3a',tex:'felt',eye:'pong',nose:'none'
 const POOLS=[['d','Disney Muppets','var(--f-disney)'],['s','Sesame Workshop','var(--f-sesame)'],['h','Henson Company','var(--f-henson)']];
 let st=Object.assign({},FOUND.Kermit),hist=[],PA=Object.assign({},FOUND.Kermit),PB=Object.assign({},FOUND.Cookie),KID=null,KINH=null;
 const ctl=document.getElementById('ctl'),pup=document.getElementById('pup'),ro2=document.getElementById('readout');
-ctl.innerHTML='<fieldset><legend>Start from a founder</legend><div class="chips">'+Object.keys(FOUND).map(f=>'<button type="button" data-f="'+f+'">'+f+'</button>').join('')+'</div></fieldset>'+P.map(g=>'<fieldset><legend>'+g.l+'</legend><div class="chips">'+g.o.map(o=>g.sw?'<button type="button" class="sw" data-k="'+g.k+'" data-v="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="background:'+o[0]+'"></button>':'<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></fieldset>').join('');
+ctl.innerHTML='<fieldset><legend>Start from a founder</legend><div class="chips">'+Object.keys(FOUND).map(f=>'<button type="button" data-f="'+f+'">'+f+'</button>').join('')+'</div></fieldset>'+P.map(g=>'<fieldset><legend>'+g.l+'</legend><div class="chips">'+g.o.map(o=>g.sw?'<button type="button" class="sw" data-k="'+g.k+'" data-v="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'"><span class="dot" style="background:'+o[0]+'"></span></button>':'<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></fieldset>').join('');
 const opt=(k,v)=>P.find(g=>g.k===k).o.find(o=>o[0]===v);
 function shade(h,f){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(x*f))));return 'rgb('+c.join(',')+')'}
 function texDef(t,c){const d=shade(c,.78),l=shade(c,1.18);
