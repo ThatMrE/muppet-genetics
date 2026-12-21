@@ -15,7 +15,9 @@
 --panel:light-dark(#f1f7f2,#15231a);--line:light-dark(#d6e4d9,#264030);
 --green:#2f9e44;--band:light-dark(#2f9e44,#17552a);--bandink:#ffffff;
 --pink:light-dark(#d63a80,#ff6fae);--yellow:light-dark(#d99a00,#f6c437);--orange:light-dark(#e06a12,#ff9a4a);--grey:light-dark(#8a958d,#77867c);
---disney:light-dark(#2f9e44,#57c46a)}
+--disney:light-dark(#2f9e44,#57c46a);
+/* Figure palette: ito_seven from ggpubfigs/pypubfigs (Steenwyk and Rokas 2021), styled after Iris */
+--f-disney:#009E73;--f-sesame:#E69F00;--f-henson:#D55E00;--f-ended:light-dark(#8a958d,#77867c);--f-event:#CC79A7;--f-blue:#0072B2;--f-sky:#56B4E9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -48,7 +50,8 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;
 #tree{display:block;width:100%}
 #tree text{font:600 13px Nunito,sans-serif;fill:var(--ink)}
 #tree .yr{fill:var(--soft);font-weight:600}
-#tree .ev{fill:var(--pink);font-weight:800}
+#tree .ev{fill:var(--ink);font-weight:800}
+#tree .own{fill:var(--soft);font-weight:600}
 #tree .lane{cursor:pointer}
 #tree .lane:focus{outline:none}
 #tree .lane:focus .hit,#tree .lane.on .hit{fill:var(--panel)}
@@ -58,7 +61,9 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;
 .detail dt{font-weight:800;color:var(--soft)}
 .detail dd{margin:0}
 .cap{font-size:14.5px;color:var(--soft);margin-top:8px}
-.k1{color:var(--disney);font-weight:800}.k2{color:var(--yellow);font-weight:800}.k3{color:var(--orange);font-weight:800}.k4{color:var(--grey);font-weight:800}
+.k1,.k2,.k3,.k4,.k5{font-weight:800;color:var(--ink);white-space:nowrap}.k1::before,.k2::before,.k3::before,.k4::before{content:'';display:inline-block;width:18px;height:10px;border-radius:5px;margin-right:5px;vertical-align:1px;background:var(--kc)}
+.k1{--kc:var(--f-disney)}.k2{--kc:var(--f-sesame)}.k3{--kc:var(--f-henson)}.k4{--kc:var(--f-ended)}
+.k5::before{content:'';display:inline-block;width:0;height:14px;border-left:2px dashed var(--f-event);margin:0 6px 0 4px;vertical-align:-2px}
 .alt{background:var(--panel)}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .map div{background:var(--bg);border-radius:16px;padding:18px}
@@ -78,7 +83,15 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);color:#fff;
 .alt .track{background:var(--bg)}
 .seg{position:absolute;top:0;bottom:0;border-radius:6px}
 .g small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
-.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-left:142px}
+.axis{font-size:13px;color:var(--soft);margin-left:142px}
+.axis>div{position:relative;height:20px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.seg{display:flex;align-items:center;justify-content:center;font:800 12px Nunito,sans-serif;color:#fff;box-shadow:0 0 0 1.5px var(--panel)}
+.alt .seg{box-shadow:0 0 0 1.5px var(--bg)}
+.seg.gap{background:repeating-linear-gradient(135deg,var(--f-ended) 0 2px,transparent 2px 6px);box-shadow:none}
+.seg.c1,.seg.c2{color:#13241a}
+.g small b{font-weight:800;color:var(--ink)}
 @media(max-width:560px){.axis{margin-left:0}}
 .fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .fam article{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -161,9 +174,17 @@ th{background:var(--bg);font-weight:800}
 .alt .bar div{background:var(--bg)}
 .bar i{display:block;height:100%;border-radius:6px}
 .bar b{font-family:Fredoka,sans-serif;font-weight:600;text-align:right}
+.panel-h{font:800 15px Nunito,sans-serif;margin:18px 0 2px}.panel-h b{font-size:17px;margin-right:6px}
+.bar div.tr,.alt .bar div.tr{position:relative;height:20px;border-left:2px solid var(--ink);border-radius:0;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/var(--gs,25%) 100% repeat-x}
+.bar .tr i{border-radius:0 6px 6px 0;background:var(--f-blue)}
+.bar.proj .tr i{background:repeating-linear-gradient(135deg,var(--f-blue) 0 3px,transparent 3px 7px);outline:2px dashed var(--f-blue);outline-offset:-2px}
+.ticks{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;font-size:12.5px;color:var(--soft)}
+.ticks div{position:relative;height:16px}.ticks div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks div span:first-child{transform:none}.ticks div span:last-child{transform:translateX(-100%)}
+.ticks em{grid-column:2;font-style:normal;text-align:center}
+@media(max-width:560px){.bar,.ticks{grid-template-columns:110px minmax(0,1fr) 56px;font-size:14px}}
 .pools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .pools article{border-radius:16px;padding:18px 20px;background:var(--bg);border-top:8px solid var(--c)}
-.pools .st{font-weight:800;color:var(--c)}
+.pools .st{font-weight:800;color:var(--ink)}
 .pools ul{margin:8px 0 0;padding-left:18px}
 .quiz details{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
 .quiz summary{font-weight:800;cursor:pointer;min-height:28px}
@@ -197,9 +218,9 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" id="tree-sec">
  <div class="wrap">
   <h2>The phylogeny: twelve lineages, one root</h2>
-  <p class="cap">Tap a lineage. Colour shows who holds it now: <span class="k1">Disney (Muppets Studio)</span>, <span class="k2">Sesame Workshop</span>, <span class="k3">Jim Henson Company</span>, <span class="k4">ended before the split</span>. Pink lines are the big population events.</p>
+  <p class="cap">Tap a lineage. Colour and the label after each name show who holds it now: <span class="k1">Disney (Muppets Studio)</span>, <span class="k2">Sesame Workshop</span>, <span class="k3">Jim Henson Company</span>, <span class="k4">ended before the split</span>. <span class="k5">Dashed lines</span> mark the big population events. An arrow means still extant; † means extinct.</p>
   <div class="tree">
-   <div id="svgbox"><svg id="tree" role="img" aria-label="Timeline tree of Henson puppet lineages from 1955 to 2026"></svg></div>
+   <div id="svgbox"><svg id="tree" role="img" aria-label="Timeline tree of twelve Henson puppet lineages from 1955 to 2026. Four early lines ended before the rights split; The Muppets, Sesame Street, Sesame co-productions and Fraggle Rock are still extant."></svg></div>
    <aside class="detail" id="detail" aria-live="polite"></aside>
   </div>
  </div>
@@ -237,9 +258,9 @@ footer{font-size:14px;color:var(--soft)}
  <div class="wrap">
   <h2>Only one flagship line is unbroken since its founding performer</h2>
   <p>Treat each performer as an allele. When a performer dies or retires, the character goes through a bottleneck: if no one inherits it, the lineage stops. Ten of these eleven lines have already passed to a second or third carrier, and Matt Vogel and Eric Jacobson each now carry several founder lines at once.</p>
-  <div class="axis" aria-hidden="true"><span>1955</span><span>1975</span><span>1990</span><span>2005</span><span>2026</span></div>
+  <div class="axis" aria-hidden="true"><div id="gaxis"></div></div>
   <div class="germ" id="germ"></div>
-  <p class="cap">Handover years are approximate; many recasts overlapped with understudy work (Eric Jacobson covered Oscar from 2015, for example). Grey gaps are years with no regular performer.</p>
+  <p class="cap">Handover years are approximate; many recasts overlapped with understudy work (Eric Jacobson covered Oscar from 2015, for example). Numbers give each performer's order in the line, and repeat in the list under each bar. Hatched spans are years with no regular performer.</p>
  </div>
 </section>
 
@@ -313,8 +334,8 @@ footer{font-size:14px;color:var(--soft)}
    <article><h3>Hybrid bodies</h3><p><span class="tag on">Observed</span> The Henson Company has run digital puppetry for years, and the Creature Shop blends animatronics with hand puppets.</p><p><span class="tag ex">Projected</span> More characters that exist as a physical puppet and a performed digital twin at the same time. The felt line survives because audiences keep choosing it, as the 2026 special showed.</p></article>
   </div>
   <h3 style="margin-top:26px">What a 2030s Muppet probably looks like</h3>
-  <div class="bars" id="trendbars"></div>
-  <p class="cap">Our forecast of trait frequency among new characters, built from the trends above. Not measured data.</p>
+  <div id="trendbars" role="img" aria-label="Projected share of new 2030s characters with each trait: hand-and-rod mouth puppet 85%, built around a real-world experience 70%, digital twin 45%, shared by several performers 40%, full-body walkaround 15%. A forecast, not measured data."></div>
+  <p class="cap">Our forecast of trait frequency among new characters, built from the trends above. Hatched, dashed bars mark a projection, not measured data.</p>
  </div>
 </section>
 
@@ -346,13 +367,13 @@ footer{font-size:14px;color:var(--soft)}
  <div class="wrap">
   <h2>2026 census: three pools, all alive, none booming</h2>
   <div class="pools">
-   <article style="--c:var(--disney)"><h3>Disney · The Muppets Studio</h3><p class="st">Healthy, not breeding</p><ul><li><em>The Muppet Show</em> special aired Feb 4, 2026 on Disney+ and ABC, with Sabrina Carpenter; about 7.58M viewers in its first 8 days.</li><li>Won four Emmys, including Outstanding Variety Special, the same month the show turned 50 (Sept 2026).</li><li>No series order as of December 2026. Deadline reported the partners could not agree on a series premise; Seth Rogen said on Dec 17 he would love to keep making it.</li></ul></article>
-   <article style="--c:var(--yellow)"><h3>Sesame Workshop</h3><p class="st">Migrated to a new habitat</p><ul><li>Season 56, a reimagined format, launched Nov 10, 2025 on Netflix and PBS Kids the same day, in three drops of four half-hours.</li><li>Netflix also took about 90 hours of earlier episodes after HBO and Max declined to renew.</li><li>Sesame Workshop cut staff in March 2025 ahead of production. Co-productions keep the line spread across many countries.</li></ul></article>
-   <article style="--c:var(--orange)"><h3>The Jim Henson Company</h3><p class="st">Dispersing by stage and screen</p><ul><li><em>Fraggle Rock: Back to the Rock LIVE</em> began its second national tour in Sept 2026.</li><li><em>Labyrinth</em> turned 40; the company marked it at New York Comic Con 2026. Sequel reports conflict, so treat any "Labyrinth 2" as unconfirmed.</li><li>A Fraggle Rock film is in development with New Regency; Brian Henson says the company is still developing in the Dark Crystal universe.</li></ul></article>
+   <article style="--c:var(--f-disney)"><h3>Disney · The Muppets Studio</h3><p class="st">Healthy, not breeding</p><ul><li><em>The Muppet Show</em> special aired Feb 4, 2026 on Disney+ and ABC, with Sabrina Carpenter; about 7.58M viewers in its first 8 days.</li><li>Won four Emmys, including Outstanding Variety Special, the same month the show turned 50 (Sept 2026).</li><li>No series order as of December 2026. Deadline reported the partners could not agree on a series premise; Seth Rogen said on Dec 17 he would love to keep making it.</li></ul></article>
+   <article style="--c:var(--f-sesame)"><h3>Sesame Workshop</h3><p class="st">Migrated to a new habitat</p><ul><li>Season 56, a reimagined format, launched Nov 10, 2025 on Netflix and PBS Kids the same day, in three drops of four half-hours.</li><li>Netflix also took about 90 hours of earlier episodes after HBO and Max declined to renew.</li><li>Sesame Workshop cut staff in March 2025 ahead of production. Co-productions keep the line spread across many countries.</li></ul></article>
+   <article style="--c:var(--f-henson)"><h3>The Jim Henson Company</h3><p class="st">Dispersing by stage and screen</p><ul><li><em>Fraggle Rock: Back to the Rock LIVE</em> began its second national tour in Sept 2026.</li><li><em>Labyrinth</em> turned 40; the company marked it at New York Comic Con 2026. Sequel reports conflict, so treat any "Labyrinth 2" as unconfirmed.</li><li>A Fraggle Rock film is in development with New Regency; Brian Henson says the company is still developing in the Dark Crystal universe.</li></ul></article>
   </div>
   <h3 style="margin-top:30px">Recorded population (Muppet Wiki, the field's census bureau)</h3>
-  <div class="bars" id="bars"></div>
-  <p class="cap">Character counts are old snapshots (the wiki's first anniversary and 2011); no current character-only figure was retrievable, and the 2026 figure counts all pages, not just characters. The direction is clear: the documented population keeps growing even when new production slows.</p>
+  <div id="bars" role="img" aria-label="Two panels on different scales. a: characters catalogued on Muppet Wiki, 1,766 in 2006 and 2,593 in 2011. b: wiki pages, 50,000 articles in July 2025 and 51,671 pages in 2026."></div>
+  <p class="cap">The two panels use different scales: the axis in <b>b</b> runs twenty times further than in <b>a</b>, and they count different things (k = thousand). Character counts are old snapshots (the wiki's first anniversary and 2011); no current character-only figure was retrievable, and the 2026 figure counts all pages, not just characters. The direction is clear: the documented population keeps growing even when new production slows.</p>
  </div>
 </section>
 
@@ -408,6 +429,7 @@ footer{font-size:14px;color:var(--soft)}
    <li><a href="https://en.wikipedia.org/wiki/Dinosaurs_(TV_series)">Wikipedia: Dinosaurs (TV series)</a></li>
    <li><a href="https://en.wikipedia.org/wiki/Characters_and_races_of_The_Dark_Crystal">Wikipedia: Characters and races of The Dark Crystal</a></li>
    <li><a href="https://darkcrystal.fandom.com/wiki/Great_Division">Dark Crystal Wiki: the Great Division</a></li>
+   <li><a href="https://doi.org/10.1128/MRA.00871-21">Figure colours: the ito_seven palette from ggpubfigs and pypubfigs (Steenwyk and Rokas 2021), with figure checks from Iris</a></li>
    <li><a href="https://www.toughpigs.com/?p=67316">ToughPigs: recasting of Sesame Street characters</a></li>
    <li><a href="https://www.toughpigs.com/?p=4644">ToughPigs: recasting of Muppet Show characters</a></li>
   </ul>
@@ -417,7 +439,8 @@ footer{font-size:14px;color:var(--soft)}
 
 <script>
 {
-const POOL={d:'var(--disney)',s:'var(--yellow)',h:'var(--orange)',x:'var(--grey)'};
+const POOL={d:'var(--f-disney)',s:'var(--f-sesame)',h:'var(--f-henson)',x:'var(--f-ended)'};
+const OWN={d:'Disney',s:'Sesame',h:'Henson Co.',x:'ended'};
 const POOLNAME={d:'Disney · The Muppets Studio',s:'Sesame Workshop',h:'The Jim Henson Company',x:'Ended before the rights split'};
 const L=[
  {id:'sam',n:'Sam and Friends',seg:[[1955,1961]],p:null,b:null,pool:'x',st:'Ended 1961',genes:'Founder population. Kermit (1955), Sam, Yorick, Harry the Hipster.',notes:'Five-minute local TV show in Washington, D.C. Every later lineage traces back here.'},
@@ -441,17 +464,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function show(id){
  sel=id;const l=L.find(x=>x.id===id);
  const yrs=l.seg.map(s=>s[0]===s[1]?s[0]:s[0]+'\u2013'+(s[1]===2026&&l.st.startsWith('Extant')?'now':s[1])).join(', ');
- det.innerHTML='<h3>'+esc(l.n)+'</h3><div class="pool" style="color:'+POOL[l.pool]+'">'+esc(POOLNAME[l.pool])+'</div><dl><dt>Years</dt><dd>'+esc(yrs)+'</dd><dt>Status</dt><dd>'+esc(l.st)+'</dd><dt>Gene pool</dt><dd>'+esc(l.genes)+'</dd><dt>Notes</dt><dd>'+esc(l.notes)+'</dd></dl>';
+ det.innerHTML='<h3>'+esc(l.n)+'</h3><div class="pool" style="--kc:'+POOL[l.pool]+'"><span class="k1" style="--kc:'+POOL[l.pool]+'"></span>'+esc(POOLNAME[l.pool])+'</div><dl><dt>Years</dt><dd>'+esc(yrs)+'</dd><dt>Status</dt><dd>'+esc(l.st)+'</dd><dt>Gene pool</dt><dd>'+esc(l.genes)+'</dd><dt>Notes</dt><dd>'+esc(l.notes)+'</dd></dl>';
  svg.querySelectorAll('.lane').forEach(g=>g.classList.toggle('on',g.dataset.id===id));
 }
 function draw(){
- const W=box.clientWidth||700,R=34,top=40,H=top+L.length*R+10;
+ const W=box.clientWidth||700,R=34,top=40,EVH=EV.length*17+6,H=top+L.length*R+10+EVH;
  const left=8,right=W-10,x=y=>left+(y-1953)/(2027-1953)*(right-left);
  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
  let s='';
  const ticks=W<520?[1955,1980,2005]:[1955,1965,1975,1985,1995,2005,2015,2025];
  ticks.forEach(t=>{s+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--line)"/><text class="yr" x="'+x(t)+'" y="'+(top-14)+'" text-anchor="middle">'+t+'</text>'});
- EV.forEach(([y,t],i)=>{s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--pink)" stroke-dasharray="4 4" stroke-width="1.5"/>'});
+ EV.forEach(([y,t],i)=>{s+='<line x1="'+x(y)+'" x2="'+x(y)+'" y1="'+(top-8)+'" y2="'+H+'" stroke="var(--f-event)" stroke-dasharray="4 4" stroke-width="2"/>'});
  const yOf=id=>top+L.findIndex(l=>l.id===id)*R+R/2+4;
  L.forEach(l=>{
   if(!l.p)return;
@@ -469,14 +492,14 @@ function draw(){
   });
   if(l.st.startsWith('Extant'))g+='<path d="M'+(x(last[1])+4)+' '+(y-6)+' l8 6 l-8 6z" fill="'+c+'"/>';
   if(l.st.startsWith('Extinct'))g+='<text x="'+(x(last[1])+6)+'" y="'+(y+4)+'" fill="var(--soft)">\u2020</text>';
-  const lab=esc(l.n),tw=lab.length*7.2,ax=x0+tw+8>right?Math.max(left,right-tw):x0;
-  g+='<text x="'+ax+'" y="'+(y-9)+'">'+lab+'</text></g>';
+  const lab=esc(l.n),own=' \u00b7 '+OWN[l.pool],tw=(l.n.length+own.length)*7.2,ax=x0+tw+8>right?Math.max(left,right-tw):x0;
+  g+='<text x="'+ax+'" y="'+(y-9)+'">'+lab+'<tspan class="own">'+own+'</tspan></text></g>';
   s+=g;
  });
  EV.forEach(([y,t])=>{});
  svg.innerHTML=s;
- const evlab=W<520?[]:EV;
- evlab.forEach(([y,t])=>{const tx=document.createElementNS(NS,'text');tx.setAttribute('class','ev');tx.setAttribute('x',x(y)+4);tx.setAttribute('y',H-6);tx.textContent=t;svg.appendChild(tx)});
+ const evlab=EV;
+ evlab.forEach(([y,t],i)=>{const tx=document.createElementNS(NS,'text');tx.setAttribute('class','ev');const lbl=t+' ('+y+')',far=x(y)+5+lbl.length*7.4>right;tx.setAttribute('x',far?x(y)-5:x(y)+5);if(far)tx.setAttribute('text-anchor','end');tx.setAttribute('y',H-EVH+14+i*17);tx.textContent=lbl;svg.appendChild(tx)});
 }
 svg.addEventListener('click',e=>{const g=e.target.closest('.lane');if(g)show(g.dataset.id)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.lane');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
@@ -484,7 +507,7 @@ const ro=new ResizeObserver(()=>{draw();show(sel)});ro.observe(box);
 draw();show(sel);
 
 /* Germline */
-const PC=['var(--green)','var(--pink)','var(--yellow)','var(--orange)'];
+const PC=['var(--f-blue)','var(--f-sesame)','var(--f-event)','var(--f-sky)'];
 const G=[
  ['Kermit',[['Jim Henson',1955,1990],['Steve Whitmire',1990,2016],['Matt Vogel',2017,2026]]],
  ['Rowlf',[['Jim Henson',1962,1990],['Bill Barretta',1996,2026]]],
@@ -499,7 +522,9 @@ const G=[
  ['Elmo',[['Brian Muehl, Richard Hunt',1980,1985],['Kevin Clash',1985,2012],['Ryan Dillon',2013,2026]]]
 ];
 const pct=y=>(y-1955)/(2026-1955)*100;
-document.getElementById('germ').innerHTML=G.map(([n,ps])=>'<div class="g"><strong>'+n+'</strong><div><div class="track">'+ps.map((p,i)=>'<span class="seg" title="'+p[0]+'" style="left:'+pct(p[1])+'%;width:'+Math.max(.8,pct(p[2])-pct(p[1]))+'%;background:'+PC[i%PC.length]+'"></span>').join('')+'</div><small>'+ps.map(p=>p[0]+' '+p[1]+'\u2013'+(p[2]===2026?'':p[2])).join(' \u00b7 ')+'</small></div></div>').join('');
+const segs=ps=>{let h='';ps.forEach((p,i)=>{const w=pct(p[2])-pct(p[1]);h+='<span class="seg c'+i+'" title="'+p[0]+'" style="left:'+pct(p[1])+'%;width:'+Math.max(.8,w)+'%;background:'+PC[i%PC.length]+'">'+(w>=3?i+1:'')+'</span>';const nx=ps[i+1];if(nx&&nx[1]>p[2])h+='<span class="seg gap" title="No regular performer, '+p[2]+'\u2013'+nx[1]+'" style="left:'+pct(p[2])+'%;width:'+(pct(nx[1])-pct(p[2]))+'%"></span>'});return h};
+document.getElementById('gaxis').innerHTML=[1955,1975,1990,2005,2026].map(y=>'<span style="left:'+pct(y)+'%">'+y+'</span>').join('');
+document.getElementById('germ').innerHTML=G.map(([n,ps])=>'<div class="g"><strong>'+n+'</strong><div><div class="track" role="img" aria-label="'+n+': '+ps.map((p,i)=>(i+1)+', '+p[0]+', '+p[1]+' to '+(p[2]===2026?'now':p[2])).join('; ')+'">'+segs(ps)+'</div><small>'+ps.map((p,i)=>'<b>'+(i+1)+'</b> '+p[0]+' '+p[1]+'\u2013'+(p[2]===2026?'':p[2])).join(' \u00b7 ')+'</small></div></div>').join('');
 
 /* Cross lab */
 const T=['chaos','ferocity','hunger','scheming','diva','daredevil','pomp','grouch','crankiness','bluster','bravado','frazzle','worry','puns','curiosity','courage','industry','earnestness','wisdom','dreaminess','agreeableness','sunshine','steadiness','zen','serenity'];
@@ -648,9 +673,11 @@ const BL=[
 ];
 document.getElementById('lines').innerHTML=BL.map(b=>'<article><h3>'+b.n+'</h3><p class="sp">'+b.sp+'</p><span class="tag on">On screen</span><ul>'+b.on.map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="tag ex" style="margin-top:8px">Extrapolated</span><p class="rd">'+b.rd+'</p><p class="pc"><strong>Pop culture match:</strong> '+b.pc+'</p></article>').join('');
 addEventListener('claude:export',e=>e.detail.setRows('#lines',BL.map(b=>({Muppet:b.n,Species:b.sp,'On screen':b.on.join(' '),'Extrapolated':b.rd,'Pop culture match':b.pc}))));
+/* Axis bars (Iris: zero baseline, labelled ticks, values at the marks) */
+const axisBars=(rows,max,ticks,fmt,cls)=>'<div class="bars">'+rows.map(([l,v])=>'<div class="bar'+(cls?' '+cls:'')+'"><span>'+l+'</span><div class="tr" style="--gs:'+(100*ticks[1]/max)+'%"><i style="width:'+(v/max*100)+'%"></i></div><b>'+fmt(v)+'</b></div>').join('')+'<div class="ticks" aria-hidden="true"><i></i><div>'+ticks.map(t=>'<span style="left:'+(t/max*100)+'%">'+(t>=1000?t/1000+'k':fmt(t))+'</span>').join('')+'</div><i></i></div></div>';
 /* Future trend bars */
-const TB=[['Built around a real-world experience',70,'var(--pink)'],['Hand-and-rod mouth puppet',85,'var(--green)'],['Has a digital twin',45,'var(--orange)'],['Shared by several performers',40,'var(--yellow)'],['Full-body walkaround',15,'var(--grey)']];
-document.getElementById('trendbars').innerHTML=TB.map(([l,v,c])=>'<div class="bar"><span>'+l+'</span><div><i style="width:'+v+'%;background:'+c+'"></i></div><b>'+v+'%</b></div>').join('');
+const TB=[['Hand-and-rod mouth puppet',85],['Built around a real-world experience',70],['Has a digital twin',45],['Shared by several performers',40],['Full-body walkaround',15]];
+document.getElementById('trendbars').innerHTML=axisBars(TB,100,[0,25,50,75,100],v=>v+'%','proj');
 
 /* Creator */
 const P=[
@@ -665,7 +692,7 @@ const P=[
  {k:'temp',l:'Temperament',o:[['chaos','Chaos','Animal',{d:2}],['diva','Diva','Miss Piggy',{d:2}],['puns','Puns','Fozzie',{d:2}],['hunger','Hunger','Cookie Monster',{s:2}],['sunshine','Sunshine','Elmo',{s:2}],['grouch','Grouch','Oscar',{s:2}],['curiosity','Curiosity','Gobo Fraggle',{h:2}],['scheming','Scheming','The Skeksis',{h:2}],['sincerity','Sincerity','Every Muppet, quietly',{d:1,s:1,h:1}]]}
 ];
 const FOUND={Kermit:{head:'wide',col:'#3fae3a',tex:'felt',eye:'pong',nose:'none',mouth:'frog',top:'none',body:'hand',temp:'sincerity'},Cookie:{head:'round',col:'#2f6fd6',tex:'shag',eye:'googly',nose:'none',mouth:'open',top:'none',body:'hand',temp:'hunger'},Gobo:{head:'egg',col:'#f08a24',tex:'fleece',eye:'oval',nose:'ball',mouth:'smile',top:'yarn',body:'hand',temp:'curiosity'},Skeksis:{head:'beast',col:'#8a5a3b',tex:'scale',eye:'real',nose:'beak',mouth:'fang',top:'crest',body:'anim',temp:'scheming'}};
-const POOLS=[['d','Disney Muppets','var(--disney)'],['s','Sesame Workshop','var(--yellow)'],['h','Henson Company','var(--orange)']];
+const POOLS=[['d','Disney Muppets','var(--f-disney)'],['s','Sesame Workshop','var(--f-sesame)'],['h','Henson Company','var(--f-henson)']];
 let st=Object.assign({},FOUND.Kermit),hist=[],PA=Object.assign({},FOUND.Kermit),PB=Object.assign({},FOUND.Cookie),KID=null,KINH=null;
 const ctl=document.getElementById('ctl'),pup=document.getElementById('pup'),ro2=document.getElementById('readout');
 ctl.innerHTML='<fieldset><legend>Start from a founder</legend><div class="chips">'+Object.keys(FOUND).map(f=>'<button type="button" data-f="'+f+'">'+f+'</button>').join('')+'</div></fieldset>'+P.map(g=>'<fieldset><legend>'+g.l+'</legend><div class="chips">'+g.o.map(o=>g.sw?'<button type="button" class="sw" data-k="'+g.k+'" data-v="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="background:'+o[0]+'"></button>':'<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></fieldset>').join('');
@@ -763,10 +790,11 @@ const boot=d=>{if(d&&d.st)st=Object.assign(st,d.st);if(d&&d.hist)hist=d.hist;if(
 ['breed2','roll'].forEach(i=>document.getElementById(i).addEventListener('click',()=>snap()));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
-/* Census bars */
-const B=[['Characters, 2006',1766,'var(--green)'],['Characters, 2011',2593,'var(--green)'],['Articles, July 2025',50000,'var(--pink)'],['All pages, 2026',51671,'var(--pink)']];
-const maxC=2593,maxA=51671;
-document.getElementById('bars').innerHTML=B.map(([l,v,c],i)=>'<div class="bar"><span>'+l+'</span><div><i style="width:'+(v/(i<2?maxC:maxA)*100)+'%;background:'+c+'"></i></div><b>'+v.toLocaleString('en-US')+'</b></div>').join('');
+/* Census bars: two panels, two honest scales */
+const n=v=>v.toLocaleString('en-US');
+document.getElementById('bars').innerHTML=
+ '<p class="panel-h"><b>a</b>Characters catalogued</p>'+axisBars([['2006',1766],['2011',2593]],3000,[0,1000,2000,3000],n)+
+ '<p class="panel-h"><b>b</b>Wiki pages</p>'+axisBars([['Articles, July 2025',50000],['All pages, 2026',51671]],60000,[0,20000,40000,60000],n);
 }
 </script>
 </body>
